@@ -198,6 +198,9 @@ button.stat:hover{background:#FFFBF5}
         <h2 id="formTitle">Add a bag</h2>
         <input type="hidden" id="pid">
         <label for="name">Name</label><input id="name" maxlength="80" required>
+        <label for="brand">Brand (e.g. Zara, Aldo &ndash; leave empty if none)</label>
+        <input id="brand" maxlength="40" list="brandList" autocomplete="off" placeholder="Type a new brand or pick an existing one">
+        <datalist id="brandList"></datalist>
         <div class="row">
           <div><label for="price">Price (whole number)</label><input id="price" type="number" min="0" step="1" inputmode="numeric" required></div>
           <div><label for="rating">Rating (e.g. 4.8)</label><input id="rating" value="4.5" inputmode="decimal"></div>
