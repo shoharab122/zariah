@@ -41,6 +41,7 @@ async function initDb() {
       created_at TIMESTAMPTZ NOT NULL DEFAULT now()
     );
     ALTER TABLE orders ADD COLUMN IF NOT EXISTS note TEXT NOT NULL DEFAULT '';
+    ALTER TABLE products ADD COLUMN IF NOT EXISTS brand TEXT NOT NULL DEFAULT '';
     CREATE TABLE IF NOT EXISTS images (
       id SERIAL PRIMARY KEY,
       mime TEXT NOT NULL,
@@ -58,7 +59,7 @@ const STATUSES = ['new', 'confirmed', 'delivered', 'cancelled'];
 
 const toApi = (r) => ({
   id: r.id, name: r.name, price: r.price, color: r.color, shape: r.shape, tags: r.tags,
-  isNew: r.is_new, rating: r.rating, desc: r.description, img: r.img, active: r.active,
+  isNew: r.is_new, rating: r.rating, desc: r.description, img: r.img, active: r.active, brand: r.brand || '',
 });
 const orderToApi = (r) => ({
   id: r.id, name: r.customer_name, phone: r.phone, address: r.address,
@@ -73,11 +74,12 @@ function cleanProduct(b = {}) {
   const tags = (Array.isArray(b.tags) ? b.tags : []).filter((t) => TAGS.includes(t));
   const rating = /^\d(\.\d)?$/.test(String(b.rating)) ? String(b.rating) : '4.5';
   const img = str(b.img, 500);
+  const brand = str(b.brand, 40);
   if (!name) return { error: 'Name is required' };
   if (!Number.isInteger(price) || price < 0 || price > 10000000) return { error: 'Price must be a whole number' };
   if (img && !/^(https?:\/\/|\/|[\w.-]+\.(jpe?g|png|webp|avif)$)/i.test(img)) return { error: 'Image must be a link or a file name' };
   return {
-    value: [name, price, color, shape, tags.length ? tags : ['latest'], !!b.isNew, rating, str(b.desc, 300), img, b.active !== false],
+    value: [name, price, color, shape, tags.length ? tags : ['latest'], !!b.isNew, rating, str(b.desc, 300), img, b.active !== false, brand],
   };
 }
 
@@ -196,13 +198,13 @@ router.get('/admin/products', auth, wrap(async (req, res) => {
   res.json(rows.map(toApi));
 }));
 
-const COLS = 'name=$1,price=$2,color=$3,shape=$4,tags=$5,is_new=$6,rating=$7,description=$8,img=$9,active=$10';
+const COLS = 'name=$1,price=$2,color=$3,shape=$4,tags=$5,is_new=$6,rating=$7,description=$8,img=$9,active=$10,brand=$11';
 
 router.post('/admin/products', auth, wrap(async (req, res) => {
   const c = cleanProduct(req.body);
   if (c.error) return res.status(400).json({ error: c.error });
   const { rows } = await pool.query(
-    'INSERT INTO products(name,price,color,shape,tags,is_new,rating,description,img,active) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) RETURNING *',
+    'INSERT INTO products(name,price,color,shape,tags,is_new,rating,description,img,active,brand) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) RETURNING *',
     c.value
   );
   res.status(201).json(toApi(rows[0]));
@@ -213,7 +215,7 @@ router.put('/admin/products/:id', auth, wrap(async (req, res) => {
   const c = cleanProduct(req.body);
   if (!Number.isInteger(id)) return res.status(400).json({ error: 'Bad id' });
   if (c.error) return res.status(400).json({ error: c.error });
-  const { rows } = await pool.query(`UPDATE products SET ${COLS} WHERE id=$11 RETURNING *`, [...c.value, id]);
+  const { rows } = await pool.query(`UPDATE products SET ${COLS} WHERE id=$12 RETURNING *`, [...c.value, id]);
   if (!rows.length) return res.status(404).json({ error: 'Product not found' });
   res.json(toApi(rows[0]));
 }));
