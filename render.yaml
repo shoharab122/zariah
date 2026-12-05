@@ -1,0 +1,25 @@
+databases:
+  - name: zariah-db
+    plan: free
+    databaseName: zariah
+    user: zariah
+    ipAllowList: []
+
+services:
+  - type: web
+    name: zariah-studio
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: zariah-db
+          property: connectionString
+      - key: ADMIN_SECRET
+        generateValue: true
+      - key: ADMIN_PASSWORD
+        sync: false
+        
