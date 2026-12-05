@@ -274,7 +274,7 @@ function renderProducts() {
   const q = pQuery.trim().toLowerCase();
   const list = products.filter((p) =>
     (pFilter === 'all' || (pFilter === 'visible' ? p.active : !p.active)) &&
-    (!q || (p.name + ' ' + p.desc + ' ' + p.tags.join(' ')).toLowerCase().includes(q)));
+    (!q || (p.name + ' ' + (p.brand || '') + ' ' + p.desc + ' ' + p.tags.join(' ')).toLowerCase().includes(q)));
   if (!list.length) {
     $('#pList').innerHTML = `<p class="empty">${products.length ? 'No bags match.' : 'No bags yet. Click "Add a bag" to create your first one.'}</p>`;
     return;
@@ -285,7 +285,7 @@ function renderProducts() {
     <div class="item ${p.active ? '' : 'off'}">
       <div class="th" style="background:${esc(p.color)}">${src ? `<img src="${esc(src)}" alt="" loading="lazy" onerror="this.remove()">` : ''}</div>
       <div class="nm"><b>${esc(p.name)}</b>
-        <small>${money(p.price)} &middot; ${esc(p.shape)} &middot; ${esc(p.tags.join(', '))}${p.isNew ? ' &middot; New' : ''}${p.active ? '' : ' &middot; Hidden'}</small></div>
+        <small>${p.brand ? esc(p.brand) + ' &middot; ' : ''}${money(p.price)} &middot; ${esc(p.shape)} &middot; ${esc(p.tags.join(', '))}${p.isNew ? ' &middot; New' : ''}${p.active ? '' : ' &middot; Hidden'}</small></div>
       <div class="acts">
         <label class="sw" title="${p.active ? 'Visible in shop' : 'Hidden from shop'}"><input type="checkbox" data-toggle="${p.id}" ${p.active ? 'checked' : ''} aria-label="Visible in shop: ${esc(p.name)}"><i></i></label>
         <button class="ghost sm" data-edit="${p.id}">Edit</button>
@@ -308,6 +308,8 @@ function openForm(p, title) {
   $('#pForm').hidden = false;
   $('#pid').value = p ? p.id : '';
   $('#name').value = p ? p.name : '';
+  $('#brand').value = p ? (p.brand || '') : '';
+  $('#brandList').innerHTML = [...new Set(products.map((x) => x.brand).filter(Boolean))].map((b) => `<option value="${esc(b)}">`).join('');
   $('#price').value = p ? p.price : '';
   $('#rating').value = p ? p.rating : '4.5';
   $('#shape').value = p ? p.shape : 'satchel';
@@ -367,7 +369,7 @@ $('#pForm').addEventListener('submit', async (e) => {
   const msg = $('#pMsg'); msg.className = 'msg'; msg.textContent = '';
   const id = $('#pid').value;
   const body = {
-    name: $('#name').value, price: Number($('#price').value), rating: $('#rating').value,
+    name: $('#name').value, brand: $('#brand').value, price: Number($('#price').value), rating: $('#rating').value,
     shape: $('#shape').value, color: $('#color').value, img: $('#img').value, desc: $('#desc').value,
     isNew: $('#isNew').checked, active: $('#active').checked,
     tags: $$('input[name=tag]:checked').map((c) => c.value),
