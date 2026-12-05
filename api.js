@@ -52,7 +52,7 @@ async function initDb() {
 
 /* ---------- helpers ---------- */
 const str = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
-const TAGS = ['latest', 'trending', 'popular'];
+const TAGS = ['latest', 'trending', 'popular', 'editors'];
 const SHAPES = ['satchel', 'tote'];
 const STATUSES = ['new', 'confirmed', 'delivered', 'cancelled'];
 
