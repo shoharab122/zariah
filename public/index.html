@@ -599,10 +599,11 @@ function renderHero(){
     var src=imgSrc(f.img);
     pic=src?'<div class="pic" data-open="'+f.id+'"><img src="'+esc(src)+'" alt="'+esc(f.name)+'"></div>'
            :'<div class="pic" data-open="'+f.id+'" style="color:'+esc(f.color)+'">'+bagSvg(f.shape)+'</div>';
-  }else pic='<div class="pic"><img src="logo.jpg" alt="" style="border-radius:50%;max-width:70%"></div>';
+  }else pic='';
+  h.style.gridTemplateColumns=f?'':'1fr';
   h.innerHTML='<div><small>Featured collection</small><h1>Timeless<br>Carrying</h1><p>Elegant handbags for every occasion.</p>'
    +'<button class="cta" type="button" data-scroll="new">Explore Collection <svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>'
-   +'<div class="hart">'+pic+(f?'<div class="htag"><b>'+esc(f.name)+'</b><span>'+money(f.price)+'</span></div>':'')+'</div>';
+   +(f?'<div class="hart">'+pic+'<div class="htag"><b>'+esc(f.name)+'</b><span>'+money(f.price)+'</span></div></div>':'');
 }
 
 /* ---------- screens (product + bag) ---------- */
