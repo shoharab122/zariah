@@ -30,7 +30,6 @@ a{color:inherit}
 .muted{color:var(--muted)}
 
 /* top strip + header */
-.strip{background:var(--brown);color:#fff;font-size:12.5px;text-align:center;padding:7px 12px}
 header{position:sticky;top:0;z-index:30;background:rgba(250,241,228,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;gap:10px;height:62px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:1;min-width:0}
@@ -64,11 +63,29 @@ header{position:sticky;top:0;z-index:30;background:rgba(250,241,228,.94);backdro
 @media(min-width:640px){.hero{min-height:300px;padding:34px 0 34px 40px}.hero p{font-size:16px;max-width:30ch}}
 @media(min-width:900px){.hero{min-height:360px;padding:44px 0 44px 56px;border-radius:32px}.hero .hart .pic{width:min(100%,380px)}}
 
+/* shop by brand */
+.rail.br{gap:14px}
+.bt{flex:none;scroll-snap-align:start;width:84px;background:none;padding:0;color:var(--ink);display:grid;justify-items:center;gap:6px;text-align:center}
+.bt .lg{width:72px;height:72px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--tint);border:1.5px solid var(--line);font:500 27px/1 "Fraunces",Georgia,serif;color:var(--brown);transition:background .15s,color .15s,box-shadow .15s}
+.bt .lg img{width:100%;height:100%;object-fit:cover}
+.bt .lg svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bt b{font-size:13px;font-weight:600;line-height:1.2;max-width:84px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bt small{color:var(--muted);font-size:11.5px;margin-top:-4px}
+.bt:hover .lg{background:#EAD3B7}
+.bt.on .lg{background:var(--brown);border-color:var(--brown);color:#fff;box-shadow:0 0 0 3px rgba(123,63,34,.22)}
+.bt.on b{color:var(--brown)}
+.card .bn{margin:9px 2px 0;color:var(--gold);font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .bn+.nm,.card.pk .bn+.nm,.card.nw .bn+.nm{margin-top:1px}
+@media(min-width:900px){.rail.br{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:2px 16px 12px;scroll-snap-type:x proximity}}
+
 /* chips */
 .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;padding:9px 16px;border-radius:20px;background:var(--card);border:1.5px solid var(--line);color:var(--ink);font-weight:600;font-size:14px}
 .chip.on{background:var(--brown);border-color:var(--brown);color:#fff}
+.cdiv{flex:none;width:1px;height:26px;align-self:center;background:var(--line);margin:0 4px}
+.jump{flex:none;padding:9px 16px;border-radius:20px;background:var(--tint);color:var(--ink);font-weight:600;font-size:14px;transition:background .15s}
+.jump:hover{background:#E8D5BC}
 
 /* sections */
 .sec{padding:18px 0 6px}
@@ -82,20 +99,19 @@ header{position:sticky;top:0;z-index:30;background:rgba(250,241,228,.94);backdro
 .rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:16px;margin:0 -16px;padding:2px 16px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .rail::-webkit-scrollbar{display:none}
 .rail>.card{flex:none;scroll-snap-align:start}
-.rail.nw>.card{width:clamp(140px,42vw,190px)}
-.rail.pk>.card{width:clamp(230px,66vw,310px)}
-.card.nw .tile{aspect-ratio:1/1;border-radius:18px;background:color-mix(in srgb,var(--c) 12%,#EFE8DF)}
-.card.nw .dot{position:absolute;top:12px;right:12px;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px rgba(182,111,58,.2)}
-.card.nw .nm{text-align:center;margin-top:10px}
-.card.nw .pr{justify-content:center;color:var(--gold);font-size:15px}
-.card.pk .tile{aspect-ratio:4/5;border-radius:24px}
-.card.pk .nm{margin-top:11px;color:var(--ink);font:500 18px/1.25 "Fraunces",Georgia,serif;white-space:normal}
-.card.pk .ds{margin:3px 2px 0;color:var(--muted);font-size:13px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.card.pk .pr{margin-top:6px}
+.rail>.card{width:clamp(138px,41vw,196px)}
+.card.nw .tile,.card.pk .tile{aspect-ratio:1/.92;border-radius:16px;background:color-mix(in srgb,var(--c) 10%,#EEEAE4);box-shadow:inset 0 0 0 1px rgba(59,32,20,.05)}
+.rail .dot{position:absolute;top:11px;right:11px;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px rgba(182,111,58,.18)}
+.rail .add{width:32px;height:32px;right:8px;bottom:8px}
+.rail .add svg{width:16px;height:16px}
+.card.nw .nm,.card.pk .nm,.card.nw .bn,.card.pk .bn{text-align:center}
+.card.nw .bn,.card.pk .bn{color:var(--muted);font-weight:600}
+.card.nw .nm,.card.pk .nm{margin-top:9px}
+.card.nw .bn+.nm,.card.pk .bn+.nm{margin-top:1px}
+.card.nw .pr,.card.pk .pr{justify-content:center;color:var(--gold);font-size:15.5px;margin-top:2px}
 @media(min-width:900px){
-  .rail{flex-wrap:wrap;overflow:visible;margin:0;padding:2px 0 12px;gap:16px;scroll-snap-type:none}
-  .rail.nw>.card{width:calc(25% - 12px)}
-  .rail.pk>.card{width:calc(33.333% - 11px)}
+  .rail{flex-wrap:wrap;overflow:visible;margin:0;padding:2px 0 12px;gap:18px;scroll-snap-type:none}
+  .rail>.card{width:calc(20% - 14.5px)}
 }
 @media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr);gap:16px}}
 @media(min-width:980px){.grid{grid-template-columns:repeat(4,1fr)}}
@@ -123,19 +139,40 @@ header{position:sticky;top:0;z-index:30;background:rgba(250,241,228,.94);backdro
 .perk{background:var(--card);border-radius:16px;padding:14px;font-size:13.5px;border:1px solid var(--line)}
 .perk b{display:block;font-size:14.5px;margin-bottom:2px}
 
-/* contact */
-.contact{margin-top:26px;background:var(--card);border-radius:24px;padding:20px;display:grid;gap:20px;border:1px solid var(--line)}
-@media(min-width:800px){.contact{grid-template-columns:1fr 1.2fr;padding:26px}}
-.contact h2{margin:0 0 4px;font:600 22px/1.2 Georgia,serif}
-.cl{display:grid;gap:10px;margin-top:14px}
-.cl a{display:flex;gap:12px;align-items:center;text-decoration:none;padding:11px 12px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
-.cl a:hover{background:var(--tint)}
-.cl i{font-style:normal;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--brown);color:#fff;flex:none;font-weight:700;font-size:14px}
-.cl small{display:block;color:var(--muted);font-size:12px}
-.cl strong{font-size:14.5px;overflow-wrap:anywhere}
-.map{border-radius:18px;overflow:hidden;border:1px solid var(--line);min-height:260px;background:var(--tint)}
-.map iframe{width:100%;height:100%;min-height:260px;border:0;display:block}
-footer{text-align:center;color:var(--muted);font-size:13px;padding:22px 0 10px}
+/* footer */
+body{padding-bottom:0}
+.foot{margin-top:44px;background:#3B2014;color:#F3E6D3;border-radius:34px 34px 0 0;padding:40px 0 calc(104px + env(safe-area-inset-bottom,0px));position:relative;overflow:hidden}
+.foot::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,transparent,#D9A66B 30%,#F0CD9A 50%,#D9A66B 70%,transparent)}
+.foot a{color:inherit;text-decoration:none}
+.foot a:focus-visible,.foot button:focus-visible{outline-color:#F0CD9A}
+.fgrid{display:grid;gap:34px}
+@media(min-width:900px){.fgrid{grid-template-columns:1.05fr 1fr 1.25fr;gap:44px;align-items:start}}
+.fbrand{display:flex;align-items:center;gap:14px}
+.fbrand img{width:62px;height:62px;border-radius:50%;border:2px solid #D9A66B;background:#fff;flex:none}
+.fbrand b{display:block;font:500 26px/1.1 "Fraunces",Georgia,serif;letter-spacing:.01em}
+.fbrand small{color:#D9B58A;font-size:12.5px;letter-spacing:.2em}
+.fabout{margin:16px 0 0;color:#D8C3AB;max-width:34ch;line-height:1.6}
+.fcta{display:inline-flex;align-items:center;gap:10px;margin-top:20px;height:46px;padding:0 22px;border-radius:23px;background:var(--wa);color:#fff!important;font-weight:600;font-size:14.5px;transition:filter .15s,transform .15s}
+.fcta:hover{filter:brightness(1.08)}
+.fcta:active{transform:scale(.97)}
+.fcta svg{width:20px;height:20px;fill:#fff}
+.fsoc{display:flex;gap:10px;margin-top:22px}
+.fsoc a{width:42px;height:42px;border-radius:50%;border:1px solid rgba(240,205,154,.4);display:grid;place-items:center;color:#F0CD9A;transition:background .15s,color .15s}
+.fsoc a:hover{background:#F0CD9A;color:#3B2014}
+.fsoc svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.foot h3{margin:0 0 12px;font:500 19px/1.2 "Fraunces",Georgia,serif;color:#F0CD9A}
+.flist{list-style:none;margin:0;padding:0;display:grid}
+.flist a{display:flex;gap:14px;align-items:center;padding:11px 0;border-bottom:1px solid rgba(240,205,154,.16)}
+.flist li:last-child a{border-bottom:0}
+.flist a:hover strong{color:#F0CD9A}
+.flist svg{width:20px;height:20px;flex:none;stroke:#D9A66B;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.flist small{display:block;color:#BFA68B;font-size:12.5px}
+.flist strong{font-weight:600;font-size:14.5px;overflow-wrap:anywhere;transition:color .15s}
+.fmap{border-radius:22px;overflow:hidden;border:1px solid rgba(240,205,154,.3);min-height:280px;background:#2A170E}
+.fmap iframe{width:100%;height:100%;min-height:280px;border:0;display:block}
+.fmaplink{display:inline-block;margin-top:12px;color:#F0CD9A!important;font-weight:600;font-size:14px;border-bottom:1px solid rgba(240,205,154,.5)}
+.fbase{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;margin-top:38px;padding-top:20px;border-top:1px solid rgba(240,205,154,.16);color:#BFA68B;font-size:13px}
+.fbase a:hover{color:#F0CD9A}
 
 /* bottom nav (app feel) */
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
@@ -302,8 +339,6 @@ label{display:block;font-weight:600;font-size:13px;margin:12px 0 4px}
 </head>
 <body>
 
-<div class="strip">Free delivery over ৳2,500 · Cash on delivery · 7-day exchange</div>
-
 <header>
   <div class="wrap">
     <div class="bar">
@@ -328,10 +363,20 @@ label{display:block;font-weight:600;font-size:13px;margin:12px 0 4px}
 <main class="wrap" id="top">
   <section class="hero" id="hero" aria-label="Featured bag"></section>
 
+  <section class="sec" id="brands" aria-labelledby="brandT" hidden>
+    <div class="sh"><h2 id="brandT">Shop by brand</h2></div>
+    <div class="rail br" id="brandRail"></div>
+  </section>
+
   <div class="chips" id="chips" role="group" aria-label="Filter by shape">
     <button class="chip on" data-shape="all" type="button">All bags</button>
     <button class="chip" data-shape="satchel" type="button">Satchel</button>
     <button class="chip" data-shape="tote" type="button">Tote</button>
+    <span class="cdiv" aria-hidden="true"></span>
+    <button class="jump" id="jumpBrands" data-scroll="brands" type="button" hidden>Brands</button>
+    <button class="jump" data-scroll="new" type="button">New arrivals</button>
+    <button class="jump" data-scroll="picks" type="button">Editor&rsquo;s picks</button>
+    <button class="jump" data-gocart type="button">My bag</button>
   </div>
 
   <section class="sec" id="new" aria-labelledby="newT">
@@ -352,27 +397,51 @@ label{display:block;font-weight:600;font-size:13px;margin:12px 0 4px}
     <div class="perk"><b>7-day exchange</b>Message us if something is not right.</div>
     <div class="perk"><b>Quality checked</b>Every bag is checked before dispatch.</div>
   </div>
+</main>
 
-  <section class="contact" id="contact" aria-labelledby="contactT">
-    <div>
-      <h2 id="contactT">Talk to us or visit</h2>
-      <p class="muted" style="margin:0">Questions about a bag, colour or your order? We reply on WhatsApp.</p>
-      <div class="cl">
-        <a href="https://wa.me/8801642779056" target="_blank" rel="noopener"><i>W</i><span><small>WhatsApp</small><strong>+880 1642-779056</strong></span></a>
-        <a href="tel:+8801642779056"><i>☎</i><span><small>Call</small><strong>+880 1642-779056</strong></span></a>
-        <a href="mailto:studioo.zariah@gmail.com"><i>@</i><span><small>Email</small><strong>studioo.zariah@gmail.com</strong></span></a>
-        <a href="https://www.facebook.com/zariah.studioo" target="_blank" rel="noopener"><i>f</i><span><small>Facebook</small><strong>zariah.studioo</strong></span></a>
-        <a href="https://www.instagram.com/zariah.studioo" target="_blank" rel="noopener"><i>◎</i><span><small>Instagram</small><strong>@zariah.studioo</strong></span></a>
-        <a href="https://www.google.com/maps/search/?api=1&query=9R5Q%2B7F%20Chattogram" target="_blank" rel="noopener"><i>⌖</i><span><small>Location — get directions</small><strong>9R5Q+7F, Chattogram, Bangladesh</strong></span></a>
+<footer class="foot" id="contact" aria-labelledby="footT">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <div class="fbrand">
+          <img src="logo.jpg" alt="" width="62" height="62" loading="lazy">
+          <span><b id="footT">Zariah Studio</b><small>CHATTOGRAM</small></span>
+        </div>
+        <p class="fabout">Handbags picked with care in Chattogram and delivered across Bangladesh. Pay in cash when your order arrives.</p>
+        <a class="fcta" href="https://wa.me/8801642779056?text=Hello%20Zariah%20Studio%2C%20I%27d%20like%20to%20ask%20about%20a%20bag." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.8a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88M20.46 3.49A11.8 11.8 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.69 1.45c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.42"/></svg>Chat on WhatsApp
+        </a>
+        <div class="fsoc">
+          <a href="https://www.facebook.com/zariah.studioo" target="_blank" rel="noopener" aria-label="Zariah Studio on Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h2.5V4.5H14A3.5 3.5 0 0 0 10.5 8v2.5H8V14h2.5v6.5H14V14h2.5l.5-3.5h-3V8.4c0-.3.2-.4.4-.4Z"/></svg></a>
+          <a href="https://www.instagram.com/zariah.studioo" target="_blank" rel="noopener" aria-label="Zariah Studio on Instagram"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg></a>
+          <a href="mailto:studioo.zariah@gmail.com" aria-label="Email Zariah Studio"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></a>
+        </div>
+      </div>
+
+      <div>
+        <h3>Get in touch</h3>
+        <ul class="flist">
+          <li><a href="tel:+8801642779056"><svg viewBox="0 0 24 24"><path d="M5 4h3.5l1.5 4-2 1.3a11 11 0 0 0 5.700 5.700L15 13l4 1.5V18a2 2 0 0 1-2 2A13 13 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg><span><small>Call or WhatsApp</small><strong>+880 1642-779056</strong></span></a></li>
+          <li><a href="mailto:studioo.zariah@gmail.com"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><span><small>Email</small><strong>studioo.zariah@gmail.com</strong></span></a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=9R5Q%2B7F%20Chattogram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg><span><small>Visit us</small><strong>9R5Q+7F, Chattogram, Bangladesh</strong></span></a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="fmap">
+          <iframe title="Zariah Studio location map" src="https://www.google.com/maps?q=9R5Q%2B7F%20Chattogram&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <a class="fmaplink" href="https://www.google.com/maps/search/?api=1&amp;query=9R5Q%2B7F%20Chattogram" target="_blank" rel="noopener">Get directions</a>
       </div>
     </div>
-    <div class="map">
-      <iframe title="Zariah Studio location map" src="https://www.google.com/maps?q=9R5Q%2B7F%20Chattogram&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-    </div>
-  </section>
 
-  <footer>© 2026 Zariah Studio · Chattogram, Bangladesh</footer>
-</main>
+    <div class="fbase">
+      <span>&copy; 2026 Zariah Studio. All rights reserved.</span>
+      <a href="#top">Back to top</a>
+    </div>
+  </div>
+</footer>
+
 
 <a class="wafab" href="https://wa.me/8801642779056?text=Hello%20Zariah%20Studio%2C%20I%27d%20like%20to%20ask%20about%20a%20bag." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.8a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88M20.46 3.49A11.8 11.8 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.69 1.45c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.42"/></svg>
@@ -396,7 +465,7 @@ label{display:block;font-weight:600;font-size:13px;margin:12px 0 4px}
 (function(){
 'use strict';
 var WA='8801642779056';
-var products=[], cart={}, shape='all', query='', cur=null, curQty=1, sheetOpen=null;
+var products=[], cart={}, shape='all', brand='', query='', cur=null, curQty=1, sheetOpen=null;
 var $=function(s){return document.querySelector(s)};
 
 /* ---------- helpers ---------- */
@@ -436,16 +505,17 @@ function cardNew(p){
   return '<button class="card nw" type="button" data-id="'+p.id+'" style="--c:'+esc(p.color)+'" aria-label="'+esc(p.name)+', '+money(p.price)+'">'
    +'<div class="tile">'+visual(p)+(p.isNew?'<span class="dot" title="New"></span>':'')
    +'<span class="add" data-add="'+p.id+'" role="button" aria-label="Add '+esc(p.name)+' to bag"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></div>'
+   +(p.brand?'<div class="bn">'+esc(p.brand)+'</div>':'')
    +'<div class="nm">'+esc(p.name)+'</div>'
    +'<div class="pr"><span>'+money(p.price)+'</span></div></button>';
 }
 function cardPick(p){
   return '<button class="card pk" type="button" data-id="'+p.id+'" style="--c:'+esc(p.color)+'" aria-label="'+esc(p.name)+', '+money(p.price)+'">'
-   +'<div class="tile">'+visual(p)
+   +'<div class="tile">'+visual(p)+'<span class="dot" title="Editor\u2019s pick"></span>'
    +'<span class="add" data-add="'+p.id+'" role="button" aria-label="Add '+esc(p.name)+' to bag"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></div>'
+   +(p.brand?'<div class="bn">'+esc(p.brand)+'</div>':'')
    +'<div class="nm">'+esc(p.name)+'</div>'
-   +(p.desc?'<div class="ds">'+esc(p.desc)+'</div>':'')
-   +'<div class="pr"><span>'+money(p.price)+'</span><small>★ '+esc(p.rating)+'</small></div></button>';
+   +'<div class="pr"><span>'+money(p.price)+'</span></div></button>';
 }
 function card(p){
   var isNew=p.isNew;
@@ -463,11 +533,39 @@ function skeleton(){
   }
   $('#newGrid').innerHTML=a;$('#pickGrid').innerHTML=b;
 }
+function brandList(){
+  var map={},out=[];
+  products.forEach(function(p){
+    var b=(p.brand||'').trim();if(!b)return;
+    var k=b.toLowerCase();
+    if(!map[k]){map[k]={name:b,n:0,img:''};out.push(map[k])}
+    map[k].n++;if(!map[k].img&&imgSrc(p.img))map[k].img=imgSrc(p.img);
+  });
+  return out.sort(function(a,b){return a.name.localeCompare(b.name)});
+}
+function renderBrands(){
+  var bl=brandList(),sec=$('#brands');
+  sec.hidden=!bl.length;$('#jumpBrands').hidden=!bl.length;
+  if(!bl.length){brand='';return}
+  if(brand&&!bl.some(function(b){return b.name.toLowerCase()===brand.toLowerCase()}))brand='';
+  var all='<button class="bt'+(brand?'':' on')+'" type="button" data-brand="" aria-pressed="'+(!brand)+'"><span class="lg"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg></span><b>All brands</b><small>'+products.length+' bags</small></button>';
+  $('#brandRail').innerHTML=all+bl.map(function(b){
+    var on=brand.toLowerCase()===b.name.toLowerCase();
+    return '<button class="bt'+(on?' on':'')+'" type="button" data-brand="'+esc(b.name)+'" aria-pressed="'+on+'"><span class="lg">'
+     +(b.img?'<img src="'+esc(b.img)+'" alt="" loading="lazy">':esc(b.name.charAt(0).toUpperCase()))
+     +'</span><b>'+esc(b.name)+'</b><small>'+b.n+(b.n===1?' bag':' bags')+'</small></button>';
+  }).join('');
+}
 function render(){
+  renderBrands();
   var q=query.toLowerCase();
   var list=products.filter(function(p){
-    return (shape==='all'||p.shape===shape)&&(!q||(p.name+' '+p.desc).toLowerCase().indexOf(q)>-1);
+    return (shape==='all'||p.shape===shape)
+      &&(!brand||(p.brand||'').trim().toLowerCase()===brand.toLowerCase())
+      &&(!q||(p.name+' '+(p.brand||'')+' '+p.desc).toLowerCase().indexOf(q)>-1);
   });
+  $('#newT').textContent=brand?'New from '+brand:'New arrivals';
+  $('#pickT').textContent=brand?brand+' picks':'Editor\u2019s picks';
   var neu=list.filter(function(p){return p.isNew||p.tags.indexOf('latest')>-1});
   // Editor's picks = bags tagged "Editor's pick" in admin; until any are tagged, fall back to popular/trending
   var hasEd=products.some(function(p){return p.tags.indexOf('editors')>-1});
@@ -546,7 +644,7 @@ function renderDetail(id){
   el.innerHTML='<div class="sc">'
    +'<div class="stop"><button class="rb" type="button" data-back aria-label="Back">'+I_BACK+'</button>'
    +'<button class="rb" type="button" data-gocart aria-label="Open shopping bag">'+I_BAG+'<span class="badge" data-count hidden>0</span></button></div>'
-   +'<div class="dhead"><div class="kick">Zariah Studio · '+kind+' bag</div><h2>'+esc(p.name)+'</h2></div>'
+   +'<div class="dhead"><div class="kick">'+(p.brand?esc(p.brand):'Zariah Studio')+' · '+kind+' bag</div><h2>'+esc(p.name)+'</h2></div>'
    +'<div class="dmid"><div class="dprice"><small>Price</small><b>'+money(p.price)+'</b></div><div class="dpic">'+visual(p)+'</div></div>'
    +'<div class="panel dp"><div class="grow">'
    +'<div class="opts" style="--c:'+esc(p.color)+'"><div><small>Colour</small><span class="sw"></span></div><div><small>Style</small><b>'+kind+'</b></div><div><small>Rating</small><b>★ '+esc(p.rating)+'</b></div></div>'
@@ -696,6 +794,13 @@ document.addEventListener('click',function(e){
   var rm=t.closest('[data-rm]');
   if(rm){delete cart[rm.dataset.rm];saveCart();syncBadges();refreshCart();return}
   if(t.closest('#retry')){load();return}
+  var bt=t.closest('.bt');
+  if(bt){
+    var nb=bt.dataset.brand;brand=(nb&&nb.toLowerCase()===brand.toLowerCase())?'':nb;
+    render();
+    if(brand){var tg2=document.getElementById('new');if(tg2&&!tg2.hidden)tg2.scrollIntoView({behavior:'smooth'})}
+    return;
+  }
   var chip=t.closest('.chip');
   if(chip){shape=chip.dataset.shape;document.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('on',x===chip)});render()}
 });
