@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Zariah Studio Admin</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+:root{
+  --bg:#F6EEE3; --card:#FFFFFF; --ink:#2F1B10; --muted:#7D6656; --line:#E8DAC8;
+  --brown:#7B3F22; --brown-d:#5E2F19; --tint:#F0E2CF; --cog:#B66F3A;
+  --ok:#0F7B43; --bad:#A02C2C;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:14px 14px 80px}
+h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:0 0 10px}
+.muted{color:var(--muted)}
+input,select,textarea,button{font:inherit}
+input,select,textarea{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--cog);box-shadow:0 0 0 3px rgba(182,111,58,.18)}
+label{display:block;font-weight:600;font-size:13px;margin:10px 0 4px}
+button{border:0;border-radius:10px;padding:10px 16px;font-weight:600;cursor:pointer;background:var(--brown);color:#fff;transition:background .15s}
+button:hover{background:var(--brown-d)}
+button.ghost{background:var(--tint);color:var(--ink)}button.ghost:hover{background:#E8D5BC}
+button.del{background:#FBE4E4;color:var(--bad)}button.del:hover{background:#F5CFCF}
+button.sm{padding:7px 12px;font-size:13px;border-radius:9px}
+button:disabled{opacity:.55;cursor:wait}
+a{color:var(--brown)}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--cog);outline-offset:2px}
+.box{background:var(--card);border-radius:18px;padding:16px;margin-bottom:16px;box-shadow:0 4px 14px rgba(94,47,25,.07)}
+
+/* header */
+.head{display:flex;align-items:center;gap:12px;margin:6px 0 14px}
+.head img{border-radius:50%;border:1px solid var(--line);background:#fff}
+.head h1{font-size:21px;margin:0;flex:1}
+.head .links{display:flex;gap:8px;align-items:center}
+
+/* tabs */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;display:flex;align-items:center;gap:8px;background:var(--tint);color:var(--ink)}
+.tab[aria-selected=true]{background:var(--brown);color:#fff}
+.pill{min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#D97706;color:#fff;font-size:12px;display:inline-grid;place-items:center}
+
+/* stat cards */
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:16px}
+.stat{background:var(--card);border-radius:18px;padding:14px 16px;box-shadow:0 4px 14px rgba(94,47,25,.07);text-align:left;color:var(--ink);display:block;width:100%}
+button.stat:hover{background:#FFFBF5}
+.stat small{display:block;color:var(--muted);font-size:13px;font-weight:500}
+.stat b{display:block;font-size:26px;line-height:1.2;margin-top:4px}
+.stat span{font-size:12.5px;color:var(--muted)}
+.stat.alert b{color:#B45309}
+@media(min-width:760px){.stats{grid-template-columns:repeat(4,1fr)}}
+
+.two{display:grid;gap:16px}
+@media(min-width:760px){.two{grid-template-columns:1.3fr 1fr}}
+
+/* chart */
+.chart{display:flex;align-items:flex-end;gap:8px;height:150px;padding-top:8px}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;min-width:0}
+.col i{font-style:normal;font-size:12px;color:var(--muted)}
+.col .bar{width:100%;max-width:44px;border-radius:8px 8px 3px 3px;background:var(--cog);min-height:3px}
+.col .bar.zero{background:var(--line)}
+.col small{font-size:12px;color:var(--muted)}
+.rank{display:flex;flex-direction:column;gap:10px}
+.rk{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:14px}
+.rk .tr{grid-column:1/-1;height:6px;border-radius:3px;background:var(--tint)}
+.rk .tr i{display:block;height:100%;border-radius:3px;background:var(--brown)}
+
+/* toolbars */
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.tools input[type=search]{flex:1;min-width:180px}
+.tools select{width:auto}
+.chips{display:flex;gap:8px;overflow-x:auto;margin-bottom:12px;padding-bottom:2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;background:#fff;color:var(--ink);border:1.5px solid var(--line);padding:8px 14px}
+.chip:hover{background:#FFFBF5}
+.chip.on{background:var(--brown);color:#fff;border-color:var(--brown)}
+.chip em{font-style:normal;opacity:.7;margin-left:4px}
+
+/* status badges */
+.bd{display:inline-block;padding:3px 10px;border-radius:12px;font-size:12px;font-weight:700}
+.bd.new{background:#FEF3C7;color:#92400E}
+.bd.confirmed{background:#DBEAFE;color:#1E40AF}
+.bd.delivered{background:#DCFCE7;color:#166534}
+.bd.cancelled{background:#F1ECE6;color:#6B5B4E}
+
+/* orders */
+.ord{background:var(--card);border-radius:18px;padding:14px 16px;margin-bottom:12px;box-shadow:0 4px 14px rgba(94,47,25,.07);border-left:5px solid var(--line)}
+.ord.new{border-left-color:#D97706}.ord.confirmed{border-left-color:#2563EB}.ord.delivered{border-left-color:var(--ok)}.ord.cancelled{border-left-color:#B8A99A}
+.oh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.oh b{font-size:16px}
+.oh small{display:block;color:var(--muted)}
+.oh .tot{font-size:18px;font-weight:700;text-align:right}
+.ct{margin:8px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ct a.btn{display:inline-block;padding:5px 12px;border-radius:9px;background:var(--tint);text-decoration:none;font-size:13px;font-weight:600;color:var(--ink)}
+.addr{color:#5F4B3E;margin-bottom:6px}
+.ord ul{margin:6px 0 10px;padding-left:18px}
+.of{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.of select{width:auto;padding:8px 10px}
+.of .sp{flex:1}
+.note{margin-top:10px}
+.note textarea{min-height:44px;resize:vertical;font-size:14px}
+
+/* bags */
+.item{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #F1E6D6}
+.item:last-child{border-bottom:0}
+.th{width:54px;height:54px;border-radius:12px;flex:none;overflow:hidden;background:var(--tint);border:1px solid var(--line)}
+.th img{width:100%;height:100%;object-fit:cover}
+.item .nm{flex:1;min-width:0}
+.item .nm small{display:block;color:var(--muted)}
+.item.off .th,.item.off .nm{opacity:.5}
+.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+.sw{position:relative;width:46px;height:26px;flex:none}
+.sw input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1}
+.sw i{position:absolute;inset:0;border-radius:13px;background:#CDBBA8;transition:background .2s}
+.sw i::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.sw input:checked + i{background:var(--ok)}
+.sw input:checked + i::after{transform:translateX(20px)}
+.sw input:focus-visible + i{outline:3px solid var(--cog);outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.checks{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px}
+.checks label{display:flex;align-items:center;gap:6px;font-weight:500;margin:0}
+.checks input{width:auto}
+.msg{min-height:22px;color:var(--bad);font-weight:600}
+.msg.ok{color:var(--ok)}
+
+/* customers */
+.cust{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #F1E6D6}
+.cust:last-child{border-bottom:0}
+.av{width:42px;height:42px;border-radius:50%;background:var(--tint);display:grid;place-items:center;font-weight:700;color:var(--brown);flex:none}
+.cust .nm{flex:1;min-width:0}
+.cust .nm small{display:block;color:var(--muted)}
+
+.empty{text-align:center;color:var(--muted);padding:26px 10px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,14px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;padding:11px 18px;border-radius:22px;font-weight:600;font-size:14px;z-index:50;transition:all .25s;max-width:92vw}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast.bad{background:var(--bad)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <img src="logo.jpg" alt="" width="44" height="44">
+    <h1>Zariah Studio admin</h1>
+    <div class="links" id="links" hidden>
+      <a href="/" target="_blank" rel="noopener" class="ghost" style="text-decoration:none"><button type="button" class="ghost sm">View shop</button></a>
+      <button class="ghost sm" id="refresh" type="button">Refresh</button>
+      <button class="ghost sm" id="logout" type="button">Log out</button>
+    </div>
+  </div>
+
+  <form class="box" id="login" style="max-width:420px">
+    <h2>Log in</h2>
+    <label for="pw">Password</label>
+    <input id="pw" type="password" autocomplete="current-password" required>
+    <p class="msg" id="loginMsg" role="alert"></p>
+    <button type="submit">Log in</button>
+  </form>
+
+  <div id="app" hidden>
+    <nav class="tabs" role="tablist" aria-label="Admin sections">
+      <button class="tab" data-view="dash" role="tab" aria-selected="true">Dashboard</button>
+      <button class="tab ghost" data-view="orders" role="tab" aria-selected="false">Orders <span class="pill" id="newPill" hidden>0</span></button>
+      <button class="tab ghost" data-view="products" role="tab" aria-selected="false">Bags</button>
+      <button class="tab ghost" data-view="customers" role="tab" aria-selected="false">Customers</button>
+    </nav>
+
+    <!-- Dashboard -->
+    <section id="vDash"><div id="dash"></div></section>
+
+    <!-- Orders -->
+    <section id="vOrders" hidden>
+      <div class="tools">
+        <input id="oSearch" type="search" placeholder="Search by order #, name, phone, address or bag" aria-label="Search orders">
+        <button class="ghost" id="csv" type="button">Download CSV</button>
+      </div>
+      <div class="chips" id="oChips"></div>
+      <div id="oList"></div>
+    </section>
+
+    <!-- Bags -->
+    <section id="vProducts" hidden>
+      <div class="tools">
+        <input id="pSearch" type="search" placeholder="Search bags" aria-label="Search bags">
+        <select id="pFilter" aria-label="Filter bags">
+          <option value="all">All bags</option>
+          <option value="visible">Visible in shop</option>
+          <option value="hidden">Hidden</option>
+        </select>
+        <button id="addBag" type="button">Add a bag</button>
+      </div>
+
+      <form class="box" id="pForm" hidden>
+        <h2 id="formTitle">Add a bag</h2>
+        <input type="hidden" id="pid">
+        <label for="name">Name</label><input id="name" maxlength="80" required>
+        <div class="row">
+          <div><label for="price">Price (whole number)</label><input id="price" type="number" min="0" step="1" inputmode="numeric" required></div>
+          <div><label for="rating">Rating (e.g. 4.8)</label><input id="rating" value="4.5" inputmode="decimal"></div>
+        </div>
+        <div class="row">
+          <div><label for="shape">Shape</label><select id="shape"><option value="satchel">Satchel</option><option value="tote">Tote</option></select></div>
+          <div><label for="color">Colour (used when no photo)</label><input id="color" type="color" value="#2F6FA8" style="height:42px;padding:3px"></div>
+        </div>
+        <label for="file">Upload a photo from your device</label>
+        <input id="file" type="file" accept="image/*">
+        <img id="prev" alt="Photo preview" hidden style="max-width:160px;border-radius:10px;margin-top:8px">
+        <label for="img">Photo link or file name (filled automatically after upload)</label><input id="img" placeholder="https://... or bag1.jpg">
+        <label for="desc">Description</label><textarea id="desc" rows="2" maxlength="300"></textarea>
+        <div class="checks" role="group" aria-label="Lists">
+          <label><input type="checkbox" name="tag" value="latest" checked> Latest</label>
+          <label><input type="checkbox" name="tag" value="trending"> Trending</label>
+          <label><input type="checkbox" name="tag" value="popular"> Popular</label>
+          <label><input type="checkbox" id="isNew"> Show "New" badge</label>
+          <label><input type="checkbox" id="active" checked> Visible in shop</label>
+        </div>
+        <p class="msg" id="pMsg" role="status"></p>
+        <button type="submit" id="save">Save bag</button>
+        <button type="button" class="ghost" id="cancel">Cancel</button>
+      </form>
+
+      <div class="box"><div id="pList"></div></div>
+    </section>
+
+    <!-- Customers -->
+    <section id="vCust" hidden>
+      <div class="tools">
+        <input id="cSearch" type="search" placeholder="Search customers by name or phone" aria-label="Search customers">
+      </div>
+      <div class="box"><div id="cList"></div></div>
+    </section>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="admin.js"></script>
+</body>
+</html>
