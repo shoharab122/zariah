@@ -1,10 +1,3 @@
-databases:
-  - name: zariah-db
-    plan: free
-    databaseName: zariah
-    user: zariah
-    ipAllowList: []
-
 services:
   - type: web
     name: zariah-studio
@@ -15,9 +8,7 @@ services:
     healthCheckPath: /healthz
     envVars:
       - key: DATABASE_URL
-        fromDatabase:
-          name: zariah-db
-          property: connectionString
+        sync: false
       - key: ADMIN_SECRET
         generateValue: true
       - key: ADMIN_PASSWORD
