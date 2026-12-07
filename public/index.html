@@ -25,7 +25,7 @@
   --safe-b:env(safe-area-inset-bottom,0px);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+html{scroll-behavior:auto;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 button,input,textarea,select{font:inherit;color:inherit}
@@ -90,6 +90,18 @@ header.sc .brand img{transform:scale(.92)}
 .btn.wab .wai svg{width:19px;height:19px;fill:#fff}
 .btn.wab small{display:block;font-size:10.5px;font-weight:600;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
 .btn.wab span.t{display:block;text-align:left}
+/* phones: keep the two hero buttons side by side */
+@media(max-width:899px){
+  .hcta{flex-wrap:nowrap;gap:8px}
+  .hcta .btn{flex:0 1 auto;min-width:0;height:auto;min-height:52px;padding:8px 16px;font-size:13.5px;line-height:1.2;white-space:nowrap;text-align:left}
+  .hcta .btn.pri svg{width:16px;height:16px}
+  .hcta .btn.wab{padding:6px 12px 6px 6px;gap:8px}
+  .hcta .btn.wab .wai{width:32px;height:32px}
+  .hcta .btn.wab .wai svg{width:17px;height:17px}
+  .hcta .btn.wab small{font-size:9.5px;letter-spacing:.04em;margin-bottom:2px}
+}
+/* very small phones: let the button text go on two lines so both still fit */
+@media(max-width:429px){.hcta .btn{flex:1 1 auto;white-space:normal;padding:8px 12px}}
 .feat .ph{position:relative;padding:0;cursor:pointer}
 .feat .slide{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transform:scale(1.05) translateX(14px);transition:opacity .7s ease,transform .9s ease}
 .feat .slide.on{opacity:1;transform:none}
@@ -228,6 +240,10 @@ header.sc .brand img{transform:scale(.92)}
 body.navhide .wafab{transform:translateY(74px)}
 .wafab svg{width:27px;height:27px}
 @media(min-width:900px){.nav{display:none}.wafab{bottom:24px;right:24px}body.navhide .wafab{transform:none}}
+/* menu pages: each menu item shows only its own section */
+body[data-view="new"] main>:not(#new),body[data-view="best"] main>:not(#best),body[data-view="all"] main>:not(#all),
+body[data-view="brands"] main>:not(#brands):not(#all),body[data-view="contact"] main{display:none!important}
+body[data-view="contact"] .foot{margin-top:16px}
 /* smooth reveal */
 .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
@@ -424,11 +440,6 @@ body:has(.screen.on) .toast{bottom:calc(96px + var(--safe-b))}
           <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         <a class="btn wab" data-wa href="https://wa.me/8801642779056" target="_blank" rel="noopener"><span class="wai"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#waP"/></svg></span><span class="t"><small>Reply in minutes</small>Ask on WhatsApp</span></a>
       </div>
-      <ul class="trust">
-        <li><b>COD</b>Cash on delivery</li>
-        <li><b>7 days</b>Easy exchange</li>
-        <li><b data-free>৳2,500+</b>Free delivery</li>
-      </ul>
     </div>
     <div id="feat"><div class="feat"><div class="ph skel"></div><div class="ft"><div class="skel" style="height:14px;width:60%;border-radius:6px"></div><div class="skel" style="height:22px;width:85%;border-radius:6px;margin-top:8px"></div></div></div></div>
   </section>
@@ -650,7 +661,7 @@ function render(){
   var best=bestList();
   $('#new').hidden=filtered||!neu.length;$('#best').hidden=filtered||!best.length;
   neu.sort(function(a,b){return soldOut(a)-soldOut(b)});best.sort(function(a,b){return soldOut(a)-soldOut(b)});
-  $('#newGrid').innerHTML=neu.slice(0,8).map(card).join('');$('#newMore').hidden=neu.length<=8&&products.length<=neu.length;
+  var nmax=pageView==='new'?neu.length:8;$('#newGrid').innerHTML=neu.slice(0,nmax).map(card).join('');$('#newMore').hidden=pageView==='new'||(neu.length<=8&&products.length<=neu.length);
   $('#bestGrid').innerHTML=best.slice(0,8).map(card).join('');
   $('#allT').textContent=q?'Search results':brand?brand:'All bags';
   $('#allSub').textContent=list.length+(list.length===1?' bag':' bags');
@@ -741,7 +752,7 @@ function route(){
   var h=location.hash,m=/^#p-(\d+)$/.exec(h);
   if(h==='#cart'||h==='#checkout'){cartStep=(h==='#checkout'&&cartIds().length)?'info':'bag';renderCart();show('cartScr')}
   else if(m&&find(m[1])){renderDetail(Number(m[1]));show('detailScr')}
-  else hideScreens();
+  else{hideScreens();var pv=PAGES[h]||'top';if(pv!==pageView)showPage(pv)}
 }
 function topbar(title,cartBtn){
   return '<div class="stop"><button class="ib" type="button" data-back aria-label="Back">'+icon(I.back)+'</button><span class="tt">'+esc(title)+'</span>'
@@ -882,7 +893,7 @@ document.addEventListener('click',function(e){
   if(t.closest('[data-heroopen]')){if(heroList[heroI])nav('#p-'+heroList[heroI].id);return}
   if((x=t.closest('[data-hdot]'))){heroShow(Number(x.dataset.hdot));heroStart();return}
   if((x=t.closest('[data-open]'))){nav('#p-'+x.dataset.open);return}
-  if((x=t.closest('[data-scroll]'))){var g=document.getElementById(x.dataset.scroll);if(g)g.scrollIntoView({behavior:'smooth'});return}
+  if((x=t.closest('[data-scroll]'))){goPage(x.dataset.scroll);return}
   if(t.closest('[data-back]')){back();return}
   if(t.closest('[data-home]')){home();return}
   if(t.closest('[data-checkout]')){nav('#checkout');return}
@@ -906,7 +917,7 @@ document.addEventListener('click',function(e){
   if((x=t.closest('[data-clear]'))){if(x.dataset.clear==='brand')brand='';else{query='';$$('[data-q]').forEach(function(i){i.value=''})}render();return}
   if((x=t.closest('.bt'))){
     var nb=x.dataset.brand;brand=(nb&&nb.toLowerCase()===brand.toLowerCase())?'':nb;render();
-    $('#all').scrollIntoView({behavior:'smooth'});return;
+    if(pageView!=='brands'&&pageView!=='all')goPage('brands');return;
   }
   if(t.closest('#mapBtn')){$('#fmap').innerHTML='<iframe title="Zariah Studio location map" src="https://www.google.com/maps?q=9R5Q%2B7F%20Chattogram&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>';return}
 });
@@ -931,7 +942,7 @@ $('#searchBtn').addEventListener('click',function(){
 });
 var qt;
 $$('[data-q]').forEach(function(inp){inp.addEventListener('input',function(){
-  var v=this.value;clearTimeout(qt);qt=setTimeout(function(){query=v.trim();render();if(query)$('#all').scrollIntoView({behavior:'smooth',block:'start'})},200);
+  var v=this.value;clearTimeout(qt);qt=setTimeout(function(){query=v.trim();if(query&&pageView!=='all'&&pageView!=='brands')goPage('all');else render()},200);
 })});
 
 /* ---------- navigation: active section, sliding pill, hide on scroll ---------- */
@@ -943,7 +954,8 @@ var io='IntersectionObserver' in window?new IntersectionObserver(function(es){
 function reveal(){
   $$('.rv:not(.in)').forEach(function(el){if(!io||reduce){el.classList.add('in');seen[el.dataset.pid]=1}else io.observe(el)});
 }
-var BMAP={top:'top',brands:'top',new:'new',best:'all',all:'all',contact:'contact'},curSec='';
+var pageView='top';
+var BMAP={top:'top',brands:'all',new:'new',best:'all',all:'all',contact:'contact'},curSec='';
 function moveInd(nav,a,inset){
   var ind=$('.ind',nav);if(!ind)return;
   if(!a||!a.offsetWidth){ind.style.opacity=0;return}
@@ -956,11 +968,17 @@ function setActive(sec){
   $$('#bnav a,#bnav button').forEach(function(a){a.classList.toggle('on',a.dataset.sec===bs)});
   moveInd(d,$('#dnav a.on'));moveInd(b,$('#bnav .on'));
 }
-function spy(){
-  var ids=['top','brands','new','best','all','contact'],sec='top',y=window.scrollY;
-  if(y+innerHeight>=document.documentElement.scrollHeight-8){sec='contact'}
-  else ids.forEach(function(id){var el=document.getElementById(id);if(el&&!el.hidden&&el.getBoundingClientRect().top<=140)sec=id});
-  if(sec!==curSec)setActive(sec);
+function spy(){if(pageView!==curSec)setActive(pageView)}
+var PAGES={'#new':'new','#shop':'all','#best':'best','#brands':'brands','#contact':'contact'};
+function goPage(sec){
+  var hash='';for(var k in PAGES)if(PAGES[k]===sec)hash=k;
+  if(location.hash!==hash)history.pushState(null,'',hash||location.pathname+location.search);
+  showPage(sec);
+}
+function showPage(sec){
+  if(sec==='new'||sec==='best'){brand='';query='';$$('[data-q]').forEach(function(i){i.value=''})}
+  pageView=sec;document.body.setAttribute('data-view',sec);
+  render();setActive(sec);window.scrollTo(0,0);
 }
 var lastY=0,acc=0,ticking=false,navLock=0;
 function onScroll(){
@@ -973,13 +991,9 @@ window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAni
 window.addEventListener('resize',function(){curSec='';spy()});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){curSec='';spy()});
 document.addEventListener('click',function(e){
-  var a=e.target.closest('[data-sec]');if(!a||a.tagName!=='A')return;
-  var el=document.getElementById(a.dataset.sec);if(!el||el.hidden)return;
+  var a=e.target.closest('[data-sec],a.brand,.fbase a[href="#top"]');if(!a||a.tagName!=='A')return;
   e.preventDefault();e.stopPropagation();
-  navLock=Date.now()+1200;acc=0;$('#bnav').classList.remove('hide');document.body.classList.remove('navhide');
-  setActive(a.dataset.sec);
-  if(a.dataset.sec==='top')window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
-  else el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+  goPage(a.dataset.sec||'top');
 },true);
 
 /* ---------- start ---------- */
