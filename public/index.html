@@ -70,7 +70,7 @@ header.sc .brand img{transform:scale(.92)}
 .msearch{animation:fadeUp .3s ease}
 
 /* hero */
-.hero{display:grid;gap:18px;margin:16px 0 4px;padding:22px 18px;border-radius:28px;background:linear-gradient(135deg,#F6E7D0 0%,#ECD3AF 60%,#E8CBA2 100%);border:1px solid #E7CFAA;position:relative;overflow:hidden}
+.hero{display:grid;gap:14px;justify-items:center;text-align:center;margin:16px 0 4px;padding:22px 0 24px;border-radius:28px;background:linear-gradient(135deg,#F6E7D0 0%,#ECD3AF 60%,#E8CBA2 100%);border:1px solid #E7CFAA;position:relative;overflow:hidden}
 .hero::after{content:"";position:absolute;width:420px;height:420px;right:-160px;top:-180px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.55),transparent 65%);pointer-events:none}
 .hcopy{position:relative;z-index:1}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--brown);font-weight:600}
@@ -78,7 +78,7 @@ header.sc .brand img{transform:scale(.92)}
 .hero h1{font:400 clamp(32px,8.4vw,58px)/1.02 var(--serif);margin:10px 0 10px;letter-spacing:-.015em}
 .hero h1 em{font-style:italic;color:var(--brown)}
 .hero p{margin:0;color:#6E4C39;max-width:40ch;font-size:15px}
-.hcta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.hcta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:4px;position:relative;z-index:1;padding:0 16px;max-width:100%}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 22px;border-radius:24px;font-weight:600;font-size:14.5px;text-decoration:none;transition:background .15s,transform .15s}
 .btn:active{transform:scale(.97)}
 .btn.pri{background:var(--brown);color:#fff}.btn.pri:hover{background:var(--brown-d)}
@@ -102,39 +102,15 @@ header.sc .brand img{transform:scale(.92)}
 }
 /* very small phones: let the button text go on two lines so both still fit */
 @media(max-width:429px){.hcta .btn{flex:1 1 auto;white-space:normal;padding:8px 12px}}
-.feat .ph{position:relative;padding:0;cursor:pointer}
-.feat .slide{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transform:scale(1.05) translateX(14px);transition:opacity .7s ease,transform .9s ease}
-.feat .slide.on{opacity:1;transform:none}
-.feat .slide .fb{width:100%;height:100%;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 12%,#fff)}
-.feat .slide .fb svg{width:52%;height:52%;stroke:var(--c);stroke-width:1.2}
-.feat .ft .frow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
-.feat .ft .frow .go{margin-top:0}
-.feat .swap{animation:fadeUp .5s ease}
 @keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .dots{display:flex;gap:5px;align-items:center}
 .dots button{width:7px;height:7px;border-radius:4px;background:var(--line);transition:width .3s,background .3s}
 .dots button.on{width:20px;background:var(--brown)}
-@media(prefers-reduced-motion:reduce){.feat .slide{transition:none;transform:none}.feat .swap{animation:none}}
 .trust{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0 0;padding:0;list-style:none}
 .trust li{background:rgba(255,249,240,.75);border:1px solid rgba(123,63,34,.1);border-radius:14px;padding:9px 10px;font-size:11.5px;color:var(--muted);line-height:1.3}
 .trust b{display:block;color:var(--ink);font-size:14px;margin-bottom:1px}
-.feat{position:relative;z-index:1;display:grid;grid-template-columns:42% 1fr;gap:14px;align-items:center;background:var(--card);border-radius:22px;padding:10px;box-shadow:0 14px 34px rgba(94,47,25,.16);text-align:left;width:100%;min-height:150px}
-.feat .ph{aspect-ratio:1;border-radius:16px;background:var(--paper);display:grid;place-items:center;overflow:hidden}
-.feat .ph img{width:100%;height:100%;object-fit:contain}
-.feat .ph svg{width:56%;height:56%}
-.feat small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700}
-.feat .ft>span{display:block}
-.feat .fh{font:500 19px/1.2 var(--serif);margin:3px 0 4px;min-height:2.4em;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.feat .fp{font-weight:700;font-size:17px}
-.feat .ft .go{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:13px;font-weight:600;color:var(--brown)}
 @media(min-width:900px){
-  .hero{grid-template-columns:1.15fr .85fr;align-items:center;gap:40px;padding:52px 52px;border-radius:36px;margin-top:22px}
-  .hero p{font-size:17px}
-  .feat{grid-template-columns:1fr;padding:14px;max-width:380px;justify-self:end;transform:rotate(1.5deg);transition:transform .25s}
-  .feat:hover{transform:rotate(0) translateY(-4px)}
-  .feat .ph{aspect-ratio:1/1}
-  .feat .ft{padding:4px 8px 8px}
-  .feat .fh{font-size:22px}
+  .hero{padding:40px 24px 44px;border-radius:36px;margin-top:22px}
 }
 .skel{background:linear-gradient(90deg,#F3E4CF 25%,#F8EDDC 50%,#F3E4CF 75%);background-size:200% 100%;animation:sk 1.2s infinite}
 @keyframes sk{to{background-position:-200% 0}}
@@ -240,6 +216,51 @@ header.sc .brand img{transform:scale(.92)}
 body.navhide .wafab{transform:translateY(74px)}
 .wafab svg{width:27px;height:27px}
 @media(min-width:900px){.nav{display:none}.wafab{bottom:24px;right:24px}body.navhide .wafab{transform:none}}
+/* hero: 3D bag carousel, bags float on the background with no card (only transform + opacity animate, so phones stay smooth) */
+#feat{width:100%;position:relative;z-index:1}
+.f3{--cw:min(64vw,300px);display:grid;justify-items:center;gap:8px;width:100%}
+.f3s{position:relative;width:100%;height:calc(var(--cw) + 30px);perspective:1100px;perspective-origin:50% 35%;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.f3s::before{content:"";position:absolute;left:50%;top:46%;width:calc(var(--cw) * 1.35);height:calc(var(--cw) * 1.35);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,251,245,.95),rgba(255,248,238,.45) 50%,transparent);pointer-events:none}
+.f3w{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.22,.8,.2,1)}
+.f3c{position:absolute;left:50%;top:0;width:var(--cw);height:var(--cw);margin-left:calc(var(--cw) / -2);padding:0;background:none;opacity:0;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.22,.8,.2,1),opacity .6s ease;-webkit-tap-highlight-color:transparent;cursor:pointer}
+.f3c .f3f{position:relative;z-index:1;display:block;width:100%;height:100%;transform-origin:50% 70%}
+.f3c.on .f3f{animation:bob 4.5s ease-in-out infinite}
+/* mouse over the bag: it stops floating and sticks to the cursor */
+#feat.hov .f3c.on .f3f{animation:none;transform:translate3d(var(--mx,0px),var(--my,0px),40px);transition:transform .35s cubic-bezier(.22,.8,.2,1)}
+#feat.hov .f3c.on::after{animation:none;transform:translateX(calc(var(--mx,0px) * .6)) scale(.92);transition:transform .35s}
+#feat.hov .gl::after{animation-play-state:paused}
+.f3c img{position:absolute;z-index:2;inset:0;width:100%;height:100%;object-fit:contain;padding:0 7% 9%;opacity:0;transition:opacity .45s ease;pointer-events:none;filter:drop-shadow(0 14px 16px rgba(59,32,20,.22))}
+.f3c.ready img{opacity:1}
+/* photo that is not on a plain background: show it inside the glass */
+.f3c:not(.cut) img{inset:20% 6% 4%;width:auto;height:auto;padding:0;object-fit:cover;border-radius:28px;filter:none}
+.f3c .fb{position:absolute;z-index:2;inset:16% 6% 4%;display:grid;place-items:center}
+.f3c .fb svg{width:52%;height:52%;stroke:var(--c);stroke-width:1.1}
+/* liquid glass tile: drawn with gradients only (no blur filter), so it costs almost nothing on phones */
+.gl{position:absolute;inset:20% 4% 2%;border-radius:34px;overflow:hidden;
+  background:linear-gradient(160deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,.06) 45%,rgba(255,255,255,.16) 100%),
+             radial-gradient(120% 90% at 50% 110%,rgb(var(--tint,182 111 58) / .16),transparent 70%);
+  border:1px solid rgba(255,255,255,.6);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.85),inset 0 -14px 28px rgb(var(--tint,182 111 58) / .07),inset 0 0 0 1px rgba(255,255,255,.25)}
+.gl{opacity:0;transform:scale(.92) translateY(6%);transition:opacity .6s ease,transform .9s cubic-bezier(.22,.8,.2,1)}
+.f3c.on .gl{opacity:1;transform:none}
+/* side bags float without glass; photos that could not be cut get a soft rounded look instead */
+.f3c:not(.on):not(.cut) img{border-radius:22px}
+.gl::before{content:"";position:absolute;left:-10%;top:-38%;width:80%;height:80%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.8),transparent);opacity:.45}
+.gl::after{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4) 50%,transparent);transform:translateX(-140%) skewX(-12deg)}
+.f3c.on .gl::after{animation:liquid 4.5s 0.4s ease-in-out infinite}
+@keyframes liquid{0%{transform:translateX(-140%) skewX(-12deg)}45%,100%{transform:translateX(260%) skewX(-12deg)}}
+.f3c::after{content:"";position:absolute;left:20%;right:20%;bottom:3%;height:8%;border-radius:50%;background:radial-gradient(closest-side,rgba(59,32,20,.32),transparent);pointer-events:none;opacity:0;transition:opacity .6s}
+.f3c.on::after{opacity:1;animation:shadow 4.5s ease-in-out infinite}
+#feat.paused .f3f,#feat.paused .f3c::after,#feat.paused .gl::after{animation-play-state:paused!important}
+@keyframes bob{0%,100%{transform:translateY(0) rotateY(-5deg) rotateX(2deg)}50%{transform:translateY(-12px) rotateY(5deg) rotateX(-2deg)}}
+@keyframes shadow{0%,100%{transform:scale(1)}50%{transform:scale(.78)}}
+.f3 .dots button{background:rgba(123,63,34,.22)}.f3 .dots button.on{background:var(--brown)}
+.f3i{display:grid;gap:2px;min-height:58px;padding:0 16px}
+.f3i .fh{font:500 20px/1.2 var(--serif);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.f3i .fp{font-weight:700;font-size:16px}
+.f3i .swap{animation:fadeUp .5s ease}
+@media(min-width:900px){.f3{--cw:340px}.f3i .fh{font-size:24px}}
+@media(prefers-reduced-motion:reduce){.f3c,.f3w{transition:opacity .3s}.f3c.on .f3f,.f3c.on::after,.f3c.on .gl::after,.f3i .swap{animation:none}}
 /* menu pages: each menu item shows only its own section */
 body[data-view="new"] main>:not(#new),body[data-view="best"] main>:not(#best),body[data-view="all"] main>:not(#all),
 body[data-view="brands"] main>:not(#brands):not(#all),body[data-view="contact"] main{display:none!important}
@@ -247,11 +268,10 @@ body[data-view="contact"] .foot{margin-top:16px}
 /* smooth reveal */
 .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
-#feat{animation:featIn .9s .15s cubic-bezier(.2,.7,.2,1) both}
+#feat{animation:featIn .5s cubic-bezier(.2,.7,.2,1) both}
 @keyframes featIn{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
-.hcopy>*{animation:fadeUp .7s cubic-bezier(.2,.7,.2,1) both}
-.hcopy>:nth-child(2){animation-delay:.08s}.hcopy>:nth-child(3){animation-delay:.16s}.hcopy>:nth-child(4){animation-delay:.24s}.hcopy>:nth-child(5){animation-delay:.32s}
-@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}#feat,.hcopy>*{animation:none}.nav,.nav .ind,.dnav .ind,.wafab{transition:none}}
+.hcta{animation:fadeUp .7s .3s cubic-bezier(.2,.7,.2,1) both}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}#feat,.hcta{animation:none}.nav,.nav .ind,.dnav .ind,.wafab{transition:none}}
 
 /* full-page screens */
 .screen{position:fixed;inset:0;z-index:70;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;visibility:hidden;opacity:0;transform:translateY(18px);transition:transform .25s ease,opacity .25s ease,visibility 0s .25s}
@@ -430,18 +450,14 @@ body:has(.screen.on) .toast{bottom:calc(96px + var(--safe-b))}
 </header>
 
 <main class="wrap" id="top">
-  <section class="hero" aria-label="Welcome">
-    <div class="hcopy">
-      <span class="eyebrow">New season · Chattogram</span>
-      <h1>Timeless bags,<br><em>made for every day.</em></h1>
-      <p>Handpicked handbags delivered across Bangladesh. See it, love it, and pay in cash when it arrives.</p>
-      <div class="hcta">
+  <section class="hero" aria-label="Featured bags">
+    <h1 class="sr">Zariah Studio — handbags in Chattogram, delivered across Bangladesh</h1>
+    <div id="feat"><div class="f3"><div class="f3s"><div class="f3c on" style="opacity:1"><span class="f3f"><span class="gl"></span></span></div></div><div class="f3i"><div class="skel" style="height:22px;width:180px;border-radius:6px"></div></div></div></div>
+    <div class="hcta">
         <button class="btn pri" type="button" data-scroll="all">Shop the collection
           <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         <a class="btn wab" data-wa href="https://wa.me/8801642779056" target="_blank" rel="noopener"><span class="wai"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#waP"/></svg></span><span class="t"><small>Reply in minutes</small>Ask on WhatsApp</span></a>
-      </div>
     </div>
-    <div id="feat"><div class="feat"><div class="ph skel"></div><div class="ft"><div class="skel" style="height:14px;width:60%;border-radius:6px"></div><div class="skel" style="height:22px;width:85%;border-radius:6px;margin-top:8px"></div></div></div></div>
   </section>
 
   <section class="sec" id="brands" aria-labelledby="brandT" hidden>
@@ -682,34 +698,162 @@ function renderHero(){
   list=list.slice(0,6);if(!list.length)list=products.slice(0,1);
   heroList=list;heroI=0;clearInterval(heroT);
   if(!list.length){el.innerHTML='';return}
-  el.innerHTML='<div class="feat" role="group" aria-roledescription="carousel" aria-label="Featured bags">'
-   +'<button class="ph" type="button" data-heroopen aria-label="View featured bag">'
-   +list.map(function(p,i){return '<span class="slide'+(i?'':' on')+'">'+picHtml(p,false,i===0)+'</span>'}).join('')+'</button>'
-   +'<span class="ft"><small>Featured bag</small><span class="fh" id="hName"></span><span class="fp" id="hPrice"></span>'
-   +'<span class="frow"><button class="go" type="button" data-heroopen>View bag '+icon(I.r)+'</button>'
-   +(list.length>1?'<span class="dots">'+list.map(function(p,i){return '<button type="button" data-hdot="'+i+'" aria-label="Show bag '+(i+1)+'"></button>'}).join('')+'</span>':'')
-   +'</span></span></div>';
-  var f=el.firstChild;
-  f.addEventListener('mouseenter',function(){heroHover=true});
-  f.addEventListener('mouseleave',function(){heroHover=false});
+  var n=list.length;
+  el.innerHTML='<div class="f3" role="group" aria-roledescription="carousel" aria-label="Featured bags">'
+   +'<div class="f3s" id="f3s"><div class="f3w">'
+   +list.map(function(p,i){return '<button class="f3c" type="button" data-hc="'+i+'" aria-label="'+esc(p.name)+', '+money(p.price)+'"><span class="f3f"><span class="gl"></span>'+heroPic(p)+'</span></button>'}).join('')
+   +'</div></div>'
+   +'<div class="f3i" aria-live="polite"><span class="fh" id="hName"></span><span class="fp" id="hPrice"></span></div>'
+   +(n>1?'<span class="dots">'+list.map(function(p,i){return '<button type="button" data-hdot="'+i+'" aria-label="Show bag '+(i+1)+'"></button>'}).join('')+'</span>':'')
+   +'</div>';
+  var st=$('#f3s'),w=$('.f3w',st);
+  /* pointer over the bags, the name or the dots: carousel stops */
+  var box=el.firstChild;
+  box.addEventListener('mouseenter',function(){heroHover=true;clearInterval(heroT)});
+  box.addEventListener('mouseleave',function(){heroHover=false;el.classList.remove('hov');
+    w.style.setProperty('--rx','0deg');w.style.setProperty('--ry','0deg');el.style.setProperty('--mx','0px');el.style.setProperty('--my','0px');heroStart()});
+  /* gentle tilt that follows the mouse (laptops only) */
+  if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)&&matchMedia('(hover:hover) and (pointer:fine)').matches){
+    var tf=0;
+    st.addEventListener('mousemove',function(e){
+      if(tf)return;tf=requestAnimationFrame(function(){tf=0;
+        var r=st.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+        el.classList.add('hov');
+        w.style.setProperty('--ry',(x*14).toFixed(2)+'deg');w.style.setProperty('--rx',(-y*10).toFixed(2)+'deg');
+        el.style.setProperty('--mx',(x*28).toFixed(1)+'px');el.style.setProperty('--my',(y*20).toFixed(1)+'px');
+      });
+    });
+  }
+  /* swipe on phones */
+  var sx=null;
+  st.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;heroHover=true},{passive:true});
+  st.addEventListener('touchend',function(e){
+    heroHover=false;if(sx==null)return;var dx=e.changedTouches[0].clientX-sx;sx=null;
+    if(Math.abs(dx)>40){heroSwiped=Date.now();heroShow(heroI+(dx<0?1:-1));heroStart()}
+  },{passive:true});
+  /* stop the animation while the hero is off screen */
+  if('IntersectionObserver' in window){
+    if(heroIO)heroIO.disconnect();
+    heroIO=new IntersectionObserver(function(es){heroVisible=es[0].isIntersecting;$('#feat').classList.toggle('paused',!heroVisible)});
+    heroIO.observe(st);
+  }
+  $$('#feat .f3c').forEach(function(c,i){var im=$('img',c);if(im)cutout(im,c,i===0?'high':i===1||i===n-1?'auto':'low');else c.classList.add('ready')});
+  cutTidy(list);
   heroShow(0);heroStart();
 }
+/* Makes the plain studio background of a bag photo transparent (white, cream, light grey...).
+   It reads the colour along the photo's edges and removes only that colour where it touches the edges,
+   so the bag itself is kept. It also picks up the bag's main colour to tint the glass. Runs once per photo, at most 800px. */
+function heroPic(p){
+  var u=src(p.img);
+  return u?'<img data-src="'+esc(u)+'" alt="'+esc(p.name)+'" decoding="async" width="400" height="400">':fallback(p);
+}
+/* Cut-out bags are saved in the browser (Cache Storage), so on the next visit the hero shows at once
+   without downloading or processing the photos again. */
+var cutCache={},CUT_STORE='zs-hero-v1',hasStore='caches' in window;
+function cutUrl(key){return location.origin+'/__hero'+(key.charAt(0)==='/'?'':'/')+key.replace(/^https?:\/\//,'ext/')}
+function cutSave(key,res,blob){
+  if(!hasStore)return;
+  caches.open(CUT_STORE).then(function(c){
+    return c.put(cutUrl(key),new Response(blob||'',{headers:{'Content-Type':blob?'image/webp':'text/plain','X-Tint':res.t||'','X-Cut':blob?'1':'0'}}));
+  }).catch(function(){});
+}
+function cutTidy(list){ /* forget bags that are no longer in the hero */
+  if(!hasStore)return;
+  var keep={};list.forEach(function(p){if(p.img)keep[cutUrl(src(p.img))]=1});
+  setTimeout(function(){caches.open(CUT_STORE).then(function(c){return c.keys().then(function(ks){ks.forEach(function(r){if(!keep[r.url])c.delete(r)})})}).catch(function(){})},4000);
+}
+function cutout(img,card,prio){
+  var key=img.getAttribute('data-src'),done=function(){card.classList.add('ready')};
+  var tint=function(t){if(t)card.style.setProperty('--tint',t)};
+  var apply=function(c0){tint(c0.t);if(c0.u){img.src=c0.u;card.classList.add('cut')}else img.src=key;done()};
+  if(cutCache[key])return apply(cutCache[key]);
+  var run=function(){
+    var res={u:'',t:''};
+    try{
+      var W0=img.naturalWidth,H0=img.naturalHeight;if(!W0)return done();
+      var k=Math.min(1,720/Math.max(W0,H0)),W=Math.round(W0*k),H=Math.round(H0*k);
+      var cv=document.createElement('canvas');cv.width=W;cv.height=H;
+      var cx=cv.getContext('2d',{willReadFrequently:true});cx.drawImage(img,0,0,W,H);
+      var id=cx.getImageData(0,0,W,H),px=id.data,N=W*H;
+      /* 1. what colour is the background? (average of the edge pixels) */
+      var edge=[],x,y,i;
+      for(x=0;x<W;x+=2){edge.push(x,N-W+x)}for(y=0;y<H;y+=2){edge.push(y*W,y*W+W-1)}
+      var R=0,G=0,B=0;edge.forEach(function(j){R+=px[j*4];G+=px[j*4+1];B+=px[j*4+2]});
+      R/=edge.length;G/=edge.length;B/=edge.length;
+      var far=function(j){var o=j*4;return Math.max(Math.abs(px[o]-R),Math.abs(px[o+1]-G),Math.abs(px[o+2]-B))};
+      var plain=edge.filter(function(j){return far(j)<30}).length/edge.length;
+      var light=(R+G+B)/3>165;
+      if(plain>.7&&light){
+        /* 2. remove that colour, starting from the edges */
+        var seen=new Uint8Array(N),st=new Int32Array(N),sp=0,cut=0,TOL=34;
+        var push=function(j){if(!seen[j]&&(px[j*4+3]<20||far(j)<TOL)){seen[j]=1;st[sp++]=j}};
+        for(x=0;x<W;x++){push(x);push(N-W+x)}for(y=0;y<H;y++){push(y*W);push(y*W+W-1)}
+        while(sp){i=st[--sp];px[i*4+3]=0;cut++;var q=i%W;
+          if(q>0)push(i-1);if(q<W-1)push(i+1);if(i>=W)push(i-W);if(i<N-W)push(i+W)}
+        if(cut>N*.06){
+          /* 3. soften the outline so there is no hard white edge */
+          for(i=0;i<N;i++){if(seen[i])continue;var q2=i%W;
+            if((q2>0&&seen[i-1])||(q2<W-1&&seen[i+1])||(i>=W&&seen[i-W])||(i<N-W&&seen[i+W])){
+              px[i*4+3]=Math.min(255,Math.max(40,(far(i)-TOL*.5)*6))}}
+          cx.putImageData(id,0,0);res.cut=1;
+        }
+      }
+      /* 4. the bag's main colour, for the glass tint */
+      var r=0,g=0,b=0,n=0;
+      for(i=0;i<N;i+=7){var o=i*4;if(px[o+3]<200||(res.cut?0:far(i)<30))continue;r+=px[o];g+=px[o+1];b+=px[o+2];n++}
+      if(n)res.t=Math.round(r/n)+' '+Math.round(g/n)+' '+Math.round(b/n);
+      tint(res.t);
+      if(!res.cut){cutCache[key]=res;cutSave(key,res,null);return done()}
+      cv.toBlob(function(bl){
+        if(bl){res.u=URL.createObjectURL(bl);img.onload=function(){card.classList.add('cut');done()};img.src=res.u}else done();
+        cutCache[key]=res;cutSave(key,res,bl);
+      },'image/webp',.9);
+    }catch(err){cutCache[key]=res;done()} /* photo from another website: shown inside the glass */
+  };
+  var load=function(){
+    setTimeout(done,2500); /* never keep a bag hidden */
+    var go=function(){if(prio==='high')run();else(window.requestIdleCallback||setTimeout)(run,{timeout:400})};
+    img.addEventListener('load',go,{once:true});img.addEventListener('error',done,{once:true});
+    if('fetchPriority' in img)img.fetchPriority=prio;
+    img.src=key;
+  };
+  if(!hasStore)return load();
+  caches.open(CUT_STORE).then(function(c){return c.match(cutUrl(key))}).then(function(r){
+    if(!r)return load();
+    var t=r.headers.get('X-Tint')||'';
+    if(r.headers.get('X-Cut')!=='1'){cutCache[key]={u:'',t:t};return apply(cutCache[key])}
+    return r.blob().then(function(b){cutCache[key]={u:URL.createObjectURL(b),t:t};apply(cutCache[key])});
+  }).catch(load);
+}
+var heroSwiped=0,heroIO=null,heroVisible=true;
 function heroShow(i){
   if(!heroList.length)return;
-  heroI=(i+heroList.length)%heroList.length;
-  var p=heroList[heroI],o=off(p);
-  $$('#feat .slide').forEach(function(s,k){s.classList.toggle('on',k===heroI)});
+  var n=heroList.length;
+  heroI=(i+n)%n;
+  var p=heroList[heroI],o=off(p),wide=innerWidth>=900;
+  $$('#feat .f3c').forEach(function(c,k){
+    var d=k-heroI;if(d>n/2)d-=n;if(d<-n/2)d+=n;   /* shortest way round */
+    var a=Math.abs(d),sg=d<0?-1:1;
+    var x=a===0?0:sg*(wide?66:62)+sg*(a-1)*(wide?42:30);
+    c.style.transform='translate3d('+x+'%,'+(a?4:0)+'%,'+(-a*(wide?200:170))+'px) rotateY('+(-sg*Math.min(a,2)*(a?32:0))+'deg) scale('+(a?.8:1)+')';
+    c.style.opacity=a>2?0:a===2?(wide?.5:0):1;
+    c.style.zIndex=10-a;
+    c.style.pointerEvents=a>1?'none':'';
+    c.tabIndex=a?-1:0;
+    c.classList.toggle('on',a===0);
+  });
   $$('#feat [data-hdot]').forEach(function(d,k){d.classList.toggle('on',k===heroI)});
-  var n=$('#hName'),pr=$('#hPrice');
-  n.textContent=p.name;
+  var nm=$('#hName'),pr=$('#hPrice');
+  nm.textContent=p.name;
   pr.innerHTML=money(p.price)+(o?' <s style="color:var(--muted);font-weight:500;font-size:13px">'+money(p.oldPrice)+'</s>':'');
-  [n,pr].forEach(function(x){x.classList.remove('swap');void x.offsetWidth;x.classList.add('swap')});
+  [nm,pr].forEach(function(x){x.classList.remove('swap');void x.offsetWidth;x.classList.add('swap')});
 }
 function heroStart(){
   clearInterval(heroT);
   if(heroList.length<2)return;
   heroT=setInterval(function(){
-    if(heroHover||document.hidden||document.querySelector('.screen.on'))return;
+    if(heroHover||!heroVisible||document.hidden||document.querySelector('.screen.on'))return;
     heroShow(heroI+1);
   },2000);
 }
@@ -890,7 +1034,7 @@ function submitOrder(e){
 document.addEventListener('click',function(e){
   var t=e.target,x;
   if((x=t.closest('[data-add]'))){addToCart(x.dataset.add,1);return}
-  if(t.closest('[data-heroopen]')){if(heroList[heroI])nav('#p-'+heroList[heroI].id);return}
+  if((x=t.closest('[data-hc]'))){if(Date.now()-heroSwiped<400)return;var hi=Number(x.dataset.hc);if(hi!==heroI){heroShow(hi);heroStart()}else if(heroList[heroI])nav('#p-'+heroList[heroI].id);return}
   if((x=t.closest('[data-hdot]'))){heroShow(Number(x.dataset.hdot));heroStart();return}
   if((x=t.closest('[data-open]'))){nav('#p-'+x.dataset.open);return}
   if((x=t.closest('[data-scroll]'))){goPage(x.dataset.scroll);return}
@@ -988,7 +1132,7 @@ function onScroll(){
   lastY=y;spy();ticking=false;
 }
 window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
-window.addEventListener('resize',function(){curSec='';spy()});
+window.addEventListener('resize',function(){curSec='';spy();if(heroList.length)heroShow(heroI)});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){curSec='';spy()});
 document.addEventListener('click',function(e){
   var a=e.target.closest('[data-sec],a.brand,.fbase a[href="#top"]');if(!a||a.tagName!=='A')return;
