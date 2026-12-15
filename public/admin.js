@@ -57,7 +57,7 @@ const I = {
   dup: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
   box: '<path d="M3 7l9-4 9 4-9 4Z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/>',
   hist: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/>',
-  arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>', search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
   note: '<path d="M4 4h16v12H8l-4 4Z"/>', star: '<path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7L12 3Z"/>',
 };
 const VIEWS = [
@@ -98,7 +98,10 @@ const invNo = (id) => 'ZS-' + String(id).padStart(5, '0');
 const imgOrIcon = (img, shape, color) => (img ? `<img src="${esc(thumb(img))}" alt="" loading="lazy" onerror="this.remove()">`
   : `<div class="fb" style="--c:${esc(color || '#7B3F22')}">${icon(shapeOf(shape)[1])}</div>`);
 function itemImg(i) { const p = products.find((x) => x.id === i.id); return i.img || (p && p.img) || ''; }
-const areaLabel = (a) => (a === 'outside' ? (settings && settings.outsideLabel) || 'Outside Chattogram' : a === 'inside' ? (settings && settings.insideLabel) || 'Inside Chattogram' : '');
+const PAY = { cod: 'Cash on delivery', cash: 'Cash', bkash: 'bKash', nagad: 'Nagad', bank: 'Bank transfer', card: 'Card' };
+const payOf = (o) => PAY[o.payment] || PAY.cod;
+const isPaid = (o) => o.status !== 'cancelled' && ((o.payment && o.payment !== 'cod') || o.status === 'delivered');
+const areaLabel = (a) => a === 'shop' ? 'Sold in shop' : (a === 'outside' ? (settings && settings.outsideLabel) || 'Outside Chattogram' : a === 'inside' ? (settings && settings.insideLabel) || 'Inside Chattogram' : '');
 
 /* ---------- login / session ---------- */
 function show(loggedIn) {
@@ -228,7 +231,7 @@ function renderDash() {
         <div class="card"><div class="ch"><div><h2>Sales</h2><span class="muted" style="font-size:12.5px">${money(sum)} in the last ${chartDays} days</span></div>
           <div class="seg"><button type="button" data-days="7" class="${chartDays === 7 ? 'on' : ''}">7 days</button><button type="button" data-days="14" class="${chartDays === 14 ? 'on' : ''}">14 days</button></div></div>
           <div class="chart">${bars}</div></div>
-        <div class="card"><div class="ch"><h2>Recent orders</h2><button class="lnk" type="button" data-view="orders">View all</button></div><div class="olist">${recent}</div></div>
+        <div class="card"><div class="ch"><h2>Recent orders</h2><div class="btns"><button class="lnk" type="button" data-newsale>+ New sale</button><button class="lnk" type="button" data-view="orders">View all</button></div></div><div class="olist">${recent}</div></div>
       </div>
       <div class="stack">
         <div class="card promo"><small>Grow your shop</small><h3>Add a new bag</h3><p>Upload photos, set a price and it shows in the shop right away.</p><button class="btn" type="button" data-addbag>${icon(I.plus)}Add bag</button></div>
@@ -263,7 +266,7 @@ function orderRow(o) {
   const n = o.items.reduce((s, i) => s + i.qty, 0);
   return `<button class="orow ${o.status}" type="button" data-openorder="${o.id}">
     <span class="num">#${o.id}</span>
-    <span class="who"><b>${esc(o.name)}</b><small>#${o.id} · ${esc(o.phone)}</small></span>
+    <span class="who"><b>${esc(o.name)}</b><small>#${o.id} · ${esc(o.phone || (o.area === 'shop' ? 'In shop' : 'No phone'))}</small></span>
     <span class="it">${n} item${n > 1 ? 's' : ''} · ${esc(o.items.map((i) => i.name).join(', '))}</span>
     <span class="tot">${money(o.total)}</span>
     <span><span class="bd ${o.status}">${LABEL[o.status] || o.status}</span></span>
@@ -308,17 +311,19 @@ function renderOrderDrawer() {
         <div class="btns">${next ? `<button class="btn" type="button" data-setstatus="${next[0]}">${icon(I.check)}${next[1]}</button>` : ''}
           <select class="inp" data-status="${o.id}" aria-label="Change status" style="width:auto;flex:1;min-width:140px">${STATUS.map((s) => `<option value="${s}" ${s === o.status ? 'selected' : ''}>${LABEL[s]}</option>`).join('')}</select></div></div>
       <div class="sect"><h3>Customer</h3>
-        <div class="kv"><div>${icon(I.users)}<b>${esc(o.name)}</b></div><div>${icon(I.phone)}<span>${esc(o.phone)}</span></div>
-          <div>${icon(I.pin)}<span>${esc(o.address)}${o.area ? `<br><small class="muted">${esc(areaLabel(o.area))}</small>` : ''}</span></div></div>
+        <div class="kv"><div>${icon(I.users)}<b>${esc(o.name)}</b></div>${o.phone ? `<div>${icon(I.phone)}<span>${esc(o.phone)}</span></div>` : ''}
+          ${o.address || o.area ? `<div>${icon(I.pin)}<span>${esc(o.address)}${o.area ? `${o.address ? '<br>' : ''}<small class="muted">${esc(areaLabel(o.area))}</small>` : ''}</span></div>` : ''}</div>
         ${o.customerNote ? `<div class="cnote"><b>Customer note:</b> ${esc(o.customerNote)}</div>` : ''}
-        <div class="btns" style="margin-top:12px"><a class="btn gh sm" href="tel:${esc(o.phone)}">${icon(I.phone)}Call</a>
-          <a class="btn wa sm" href="https://wa.me/${waNumber(o.phone)}?text=${encodeURIComponent(waMessage(o))}" target="_blank" rel="noopener">${icon(I.wa)}WhatsApp</a>
-          <button class="btn gh sm" type="button" data-copy="${esc(o.name + '\n' + o.phone + '\n' + o.address)}">${icon(I.copy)}Copy address</button></div></div>
+        ${o.phone || o.address ? `<div class="btns" style="margin-top:12px">${o.phone ? `<a class="btn gh sm" href="tel:${esc(o.phone)}">${icon(I.phone)}Call</a>
+          <a class="btn wa sm" href="https://wa.me/${waNumber(o.phone)}?text=${encodeURIComponent(waMessage(o))}" target="_blank" rel="noopener">${icon(I.wa)}WhatsApp</a>` : ''}
+          ${o.address ? `<button class="btn gh sm" type="button" data-copy="${esc([o.name, o.phone, o.address].filter(Boolean).join('\n'))}">${icon(I.copy)}Copy address</button>` : ''}</div>` : ''}</div>
       <div class="sect"><h3>Items</h3>
         ${o.items.map((i) => `<div class="oitem"><div class="th">${itemImg(i) ? `<img src="${esc(thumb(itemImg(i)))}" alt="" loading="lazy">` : icon(I.bags)}</div>
           <div><b>${esc(i.name)}</b><small>${i.brand ? esc(i.brand) + ' · ' : ''}${i.qty} × ${money(i.price)}</small></div><b>${money(i.qty * i.price)}</b></div>`).join('')}
-        <div class="tots"><div><span>Subtotal</span><span>${money(o.subtotal)}</span></div><div><span>Delivery</span><span>${o.delivery ? money(o.delivery) : 'Free'}</span></div>
-          <div class="t"><span>Total (cash on delivery)</span><span>${money(o.total)}</span></div></div></div>
+        <div class="tots"><div><span>Subtotal</span><span>${money(o.subtotal)}</span></div>${o.discount ? `<div class="disc"><span>Discount</span><span>−${money(o.discount)}</span></div>` : ''}
+          <div><span>Delivery</span><span>${o.area === 'shop' ? '—' : o.delivery ? money(o.delivery) : 'Free'}</span></div>
+          <div><span>Payment</span><span>${esc(payOf(o))}${isPaid(o) ? ' · paid' : ''}</span></div>
+          <div class="t"><span>Total</span><span>${money(o.total)}</span></div></div></div>
       <div class="sect"><h3>Private note</h3><textarea class="inp" id="oNote" maxlength="500" placeholder="Courier, tracking number, delivery time…">${esc(o.note)}</textarea>
         <div class="btns" style="margin-top:8px"><button class="btn gh sm" type="button" data-savenote>${icon(I.note)}Save note</button></div></div>
     </div>
@@ -361,21 +366,28 @@ function openInvoice(id) {
   const logo = location.origin + '/logo.jpg';
   $('#inv').innerHTML = `<div class="band"></div><div class="ib">
     <div class="inv-h"><div class="inv-b"><img src="${logo}" alt=""><div><b>ZARIAH</b><small>STUDIO</small></div></div>
-      <div class="inv-t"><h2>INVOICE</h2><div><strong>${invNo(o.id)}</strong></div><div>${fmtDay(o.createdAt)}</div><span class="stamp ${o.status}">${o.status === 'delivered' ? 'Paid' : LABEL[o.status]}</span></div></div>
+      <div class="inv-t"><h2>INVOICE</h2><div><strong>${invNo(o.id)}</strong></div><div>${fmtDay(o.createdAt)}</div><span class="stamp ${o.status === 'cancelled' ? 'cancelled' : isPaid(o) ? 'delivered' : o.status}">${o.status === 'cancelled' ? 'Cancelled' : isPaid(o) ? 'Paid' : LABEL[o.status]}</span></div></div>
     <div class="inv-p"><div><h4>From</h4><p><b>Zariah Studio</b><br>9R5Q+7F, Chattogram, Bangladesh<br>+880 1601-299900<br>studioo.zariah@gmail.com</p></div>
-      <div><h4>Bill to</h4><p><b>${esc(o.name)}</b><br>${esc(o.phone)}<br>${esc(o.address)}${o.area ? '<br>' + esc(areaLabel(o.area)) : ''}</p></div></div>
+      <div><h4>Bill to</h4><p><b>${esc(o.name)}</b>${[o.phone, o.address, areaLabel(o.area)].filter(Boolean).map((x) => '<br>' + esc(x)).join('')}</p></div></div>
     <table><thead><tr><th class="hide-s">#</th><th>Item</th><th class="r">Qty</th><th class="r hide-s">Price</th><th class="r">Amount</th></tr></thead><tbody>
       ${o.items.map((i, n) => `<tr><td class="hide-s">${n + 1}</td><td><b>${esc(i.name)}</b>${i.brand ? `<br><small>${esc(i.brand)}</small>` : ''}</td><td class="r">${i.qty}</td><td class="r hide-s">${money(i.price)}</td><td class="r"><b>${money(i.qty * i.price)}</b></td></tr>`).join('')}
     </tbody></table>
-    <div class="inv-s"><div class="inv-pay"><b>Payment: Cash on delivery</b>Please pay the total to the delivery person when your order arrives.</div>
-      <div class="inv-tot"><div><span>Subtotal</span><span>${money(o.subtotal)}</span></div><div><span>Delivery</span><span>${o.delivery ? money(o.delivery) : 'Free'}</span></div>
-        <div class="g"><span>${o.status === 'delivered' ? 'Total paid' : 'Amount due'}</span><span>${money(o.total)}</span></div></div></div>
+    <div class="inv-s"><div class="inv-pay">${o.status === 'cancelled' ? '<b>Order cancelled</b>No payment is due.'
+        : isPaid(o) ? `<b>Paid: ${esc(payOf(o))}</b>Payment received. Thank you!`
+        : o.payment && o.payment !== 'cod' ? `<b>Payment: ${esc(payOf(o))}</b>Please send the total to complete your order.`
+        : '<b>Payment: Cash on delivery</b>Please pay the total to the delivery person when your order arrives.'}</div>
+      <div class="inv-tot"><div><span>Subtotal</span><span>${money(o.subtotal)}</span></div>${o.discount ? `<div><span>Discount</span><span>−${money(o.discount)}</span></div>` : ''}
+        ${o.area === 'shop' && !o.delivery ? '' : `<div><span>Delivery</span><span>${o.delivery ? money(o.delivery) : 'Free'}</span></div>`}
+        <div class="g"><span>${o.status === 'cancelled' ? 'Total' : isPaid(o) ? 'Total paid' : 'Amount due'}</span><span>${money(o.total)}</span></div></div></div>
     <div class="inv-f"><div><b>Thank you for shopping with us!</b>7-day exchange if something is not right — message us on WhatsApp.<br>facebook.com/zariah.studioo · instagram.com/zariah.studioo</div>
       <div class="inv-sig"><div>Authorised signature</div></div></div></div>`;
+  $('#invWa').hidden = !o.phone;
   $('#invWa').onclick = () => {
     const t = `Assalamu Alaikum ${o.name.split(' ')[0]}, here is your Zariah Studio invoice ${invNo(o.id)}:\n` +
       o.items.map((i) => `• ${i.qty} × ${i.name} — ${money(i.qty * i.price)}`).join('\n') +
-      `\nDelivery: ${o.delivery ? money(o.delivery) : 'Free'}\nTotal: ${money(o.total)} (cash on delivery)\nThank you!`;
+      (o.discount ? `\nDiscount: −${money(o.discount)}` : '') +
+      (o.area === 'shop' && !o.delivery ? '' : `\nDelivery: ${o.delivery ? money(o.delivery) : 'Free'}`) +
+      `\nTotal: ${money(o.total)} (${isPaid(o) ? 'paid, ' + payOf(o) : payOf(o)})\nThank you!`;
     window.open(`https://wa.me/${waNumber(o.phone)}?text=${encodeURIComponent(t)}`, '_blank', 'noopener');
   };
   $('#invModal').classList.add('on'); $('#scrim').classList.add('on'); $('#scrim').style.zIndex = 65;
@@ -385,9 +397,9 @@ window.addEventListener('afterprint', () => document.body.classList.remove('prin
 
 function exportCsv() {
   const q = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"';
-  const rows = [['Order', 'Invoice', 'Date', 'Name', 'Phone', 'Address', 'Area', 'Items', 'Subtotal', 'Delivery', 'Total', 'Status', 'Customer note', 'Private note']];
+  const rows = [['Order', 'Invoice', 'Date', 'Name', 'Phone', 'Address', 'Area', 'Items', 'Subtotal', 'Discount', 'Delivery', 'Total', 'Payment', 'Status', 'Customer note', 'Private note']];
   filteredOrders().forEach((o) => rows.push([o.id, invNo(o.id), new Date(o.createdAt).toISOString(), o.name, o.phone, o.address, areaLabel(o.area),
-    o.items.map((i) => i.qty + ' x ' + i.name).join('; '), o.subtotal, o.delivery, o.total, o.status, o.customerNote, o.note]));
+    o.items.map((i) => i.qty + ' x ' + i.name).join('; '), o.subtotal, o.discount || 0, o.delivery, o.total, payOf(o), o.status, o.customerNote, o.note]));
   if (rows.length === 1) { toast('No orders to export', true); return; }
   const csv = '﻿' + rows.map((r) => r.map(q).join(',')).join('\r\n');
   const a = document.createElement('a');
@@ -576,7 +588,7 @@ async function deleteBag(id) {
 function customerList() {
   const map = new Map();
   orders.forEach((o) => {
-    const key = digits(o.phone) || o.phone;
+    const key = digits(o.phone) || 'n:' + o.name.trim().toLowerCase();
     let c = map.get(key);
     if (!c) { c = { key, name: o.name, phone: o.phone, address: o.address, n: 0, spent: 0, last: o.createdAt }; map.set(key, c); }
     c.n += 1;
@@ -593,8 +605,8 @@ function renderCustomers() {
     ${list.map((c) => `<tr><td><div class="cu"><span class="ava">${esc((c.name || '?').trim().charAt(0).toUpperCase())}</span>
         <div style="min-width:0"><b>${esc(c.name)}${c.n >= 3 ? '<span class="vip">Loyal</span>' : ''}</b><small>${esc(c.phone)}</small></div></div></td>
       <td class="c-o">${c.n}</td><td><b>${money(c.spent)}</b></td><td class="c-l muted">${fmtDate(c.last)}</td>
-      <td class="c-a"><div class="btns" style="justify-content:flex-end"><button class="btn gh sm" type="button" data-cust="${esc(c.phone)}">${c.n} order${c.n > 1 ? 's' : ''}</button>
-        <a class="btn wa sm icon" href="https://wa.me/${waNumber(c.phone)}" target="_blank" rel="noopener" aria-label="WhatsApp ${esc(c.name)}">${icon(I.wa, 'width:16px;height:16px')}</a></div></td></tr>`).join('')}</tbody></table>`
+      <td class="c-a"><div class="btns" style="justify-content:flex-end"><button class="btn gh sm" type="button" data-cust="${esc(c.phone || c.name)}">${c.n} order${c.n > 1 ? 's' : ''}</button>
+        ${c.phone ? `<a class="btn wa sm icon" href="https://wa.me/${waNumber(c.phone)}" target="_blank" rel="noopener" aria-label="WhatsApp ${esc(c.name)}">${icon(I.wa, 'width:16px;height:16px')}</a>` : ''}</div></td></tr>`).join('')}</tbody></table>`
     : '<p class="empty">No customers yet. They appear after their first order.</p>';
 }
 $('#cSearch').addEventListener('input', (e) => { cQuery = e.target.value; renderCustomers(); });
@@ -658,8 +670,13 @@ document.addEventListener('click', (e) => {
   if ((el = t.closest('[data-invoice]'))) { openInvoice(Number(el.dataset.invoice)); return; }
   if ((el = t.closest('[data-copy]'))) { navigator.clipboard.writeText(el.dataset.copy).then(() => toast('Address copied'), () => toast('Could not copy', true)); return; }
   if ((el = t.closest('[data-cust]'))) {
-    oFilter = 'all'; oRange = 'all'; $('#oRange').value = 'all'; oQuery = digits(el.dataset.cust); $('#oSearch').value = el.dataset.cust; setView('orders'); renderOrders(); return;
+    oFilter = 'all'; oRange = 'all'; $('#oRange').value = 'all'; oQuery = digits(el.dataset.cust) || el.dataset.cust; $('#oSearch').value = el.dataset.cust; setView('orders'); renderOrders(); return;
   }
+  if (t.closest('[data-newsale]')) { openSale(); return; }
+  if ((el = t.closest('[data-narea]'))) { setSaleArea(el.dataset.narea, true); return; }
+  if ((el = t.closest('[data-nadd]'))) { addSaleItem(Number(el.dataset.nadd)); return; }
+  if ((el = t.closest('[data-nq]'))) { saleQty(Number(el.dataset.nq), Number(el.dataset.d)); return; }
+  if ((el = t.closest('[data-nrm]'))) { sale.items = sale.items.filter((i) => i.id !== Number(el.dataset.nrm)); renderSale(); return; }
   if (t.closest('[data-addbag]')) { openForm(null); return; }
   if ((el = t.closest('[data-editbag]'))) { const p = products.find((x) => x.id === Number(el.dataset.editbag)); if (p) openForm(p); return; }
   if ((el = t.closest('[data-dup]'))) {
@@ -825,7 +842,10 @@ async function saveStock(untrack) {
   } catch (err) { m.textContent = err.message; }
   btn.disabled = false;
 }
-document.addEventListener('submit', (e) => { if (e.target.id === 'sForm') { e.preventDefault(); saveStock(false); } });
+document.addEventListener('submit', (e) => {
+  if (e.target.id === 'sForm') { e.preventDefault(); saveStock(false); }
+  if (e.target.id === 'nForm') { e.preventDefault(); saveSale(); }
+});
 $('#stSearch').addEventListener('input', (e) => { stQuery = e.target.value; renderStock(); });
 $('#stSort').addEventListener('change', (e) => { stSort = e.target.value; renderStock(); });
 $('#stCsv').addEventListener('click', () => {
@@ -837,6 +857,157 @@ $('#stCsv').addEventListener('click', () => {
   a.download = 'zariah-stock-' + dhakaDate(Date.now()) + '.csv';
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   toast(products.length + ' bags exported');
+});
+
+/* ---------- new sale (shop, WhatsApp, Facebook) ---------- */
+let sale = null;
+const saleSub = () => sale.items.reduce((n, i) => n + i.qty * i.price, 0);
+const saleMax = (p) => (p.stock === null || p.stock === undefined ? 1000 : p.stock);
+function saleFee() {
+  if (sale.area === 'shop') return 0;
+  const st = settings || { freeOver: 2500, deliveryInside: 70, deliveryOutside: 130 };
+  return saleSub() >= st.freeOver ? 0 : sale.area === 'outside' ? st.deliveryOutside : st.deliveryInside;
+}
+function openSale() {
+  sale = { items: [], area: 'shop', delTouched: false };
+  const areas = [['shop', 'In shop'], ['inside', areaLabel('inside')], ['outside', areaLabel('outside')]];
+  $('#nDrawer').innerHTML = `
+    <div class="dh"><h2 id="ndT">New sale<small>Saves the sale, takes the stock and makes the invoice</small></h2>
+      <button class="btn ln icon sm" type="button" data-close aria-label="Close">${icon(I.x)}</button></div>
+    <form class="db" id="nForm" novalidate>
+      <div class="sect"><h3>Where</h3>
+        <div class="modes" id="nArea" style="margin:0">${areas.map(([k, l]) => `<button type="button" data-narea="${k}">${esc(l)}</button>`).join('')}</div></div>
+      <div class="sect"><h3>Bags</h3>
+        <label class="search" style="display:block"><span class="sr">Find a bag</span>${icon(I.search)}
+          <input class="inp" id="nFind" type="search" placeholder="Search bag name, brand or SKU" autocomplete="off"></label>
+        <div class="nres" id="nRes"></div>
+        <div class="nlines" id="nItems"></div></div>
+      <div class="sect"><h3>Customer</h3>
+        <div class="row2">
+          <div class="fld"><label class="lb" for="nPhone">Phone <small id="nPhoneHint">(optional)</small></label><input class="inp" id="nPhone" type="tel" inputmode="tel" maxlength="20" placeholder="01XXXXXXXXX" autocomplete="off"></div>
+          <div class="fld"><label class="lb" for="nName">Name</label><input class="inp" id="nName" maxlength="80" placeholder="Walk-in customer" autocomplete="off"></div>
+        </div>
+        <div class="fld" style="margin:0"><label class="lb" for="nAddr">Address <small id="nAddrHint">(optional)</small></label><textarea class="inp" id="nAddr" rows="2" maxlength="250" placeholder="House, road, area, district" style="min-height:64px"></textarea></div>
+        <div class="hint" id="nKnown"></div></div>
+      <div class="sect"><h3>Payment</h3>
+        <div class="row2">
+          <div class="fld"><label class="lb" for="nPay">Paid by</label><select class="inp" id="nPay">${Object.entries(PAY).map(([k, l]) => `<option value="${k}">${l}</option>`).join('')}</select></div>
+          <div class="fld"><label class="lb" for="nStatus">Status</label><select class="inp" id="nStatus">${FLOW.map((k) => `<option value="${k}">${LABEL[k]}</option>`).join('')}</select></div>
+          <div class="fld"><label class="lb" for="nDisc">Discount (৳)</label><input class="inp" id="nDisc" type="number" min="0" step="1" inputmode="numeric" placeholder="0"></div>
+          <div class="fld" id="nDelF"><label class="lb" for="nDel">Delivery (৳)</label><input class="inp" id="nDel" type="number" min="0" step="1" inputmode="numeric"></div>
+        </div>
+        <div class="fld" style="margin:0"><label class="lb" for="nNote">Private note <small>(optional)</small></label><input class="inp" id="nNote" maxlength="500" placeholder="Courier, bKash TrxID, Facebook name…"></div>
+        <div class="tots" id="nSum"></div></div>
+      <p class="msg" id="nMsg" role="status"></p>
+    </form>
+    <div class="df"><button class="btn ln" type="button" data-close>Cancel</button>
+      <button class="btn" type="submit" form="nForm" id="nSave">${icon(I.doc)}Save &amp; make invoice</button></div>`;
+  setSaleArea('shop', true);
+  renderSale();
+  openDrawer('#nDrawer');
+  setTimeout(() => { const f = $('#nFind'); if (f && matchMedia('(hover:hover)').matches) f.focus({ preventScroll: true }); }, 80);
+}
+function setSaleArea(k, resetPay) {
+  sale.area = k;
+  $$('#nArea button').forEach((b) => b.classList.toggle('on', b.dataset.narea === k));
+  const ship = k !== 'shop';
+  $('#nDelF').hidden = !ship;
+  $('#nPhoneHint').textContent = ship ? '' : '(optional)';
+  $('#nAddrHint').textContent = ship ? '' : '(optional)';
+  $('#nName').placeholder = ship ? 'Customer name' : 'Walk-in customer';
+  if (resetPay) { $('#nPay').value = ship ? 'cod' : 'cash'; $('#nStatus').value = ship ? 'confirmed' : 'delivered'; }
+  if (!sale.delTouched) $('#nDel').value = saleFee();
+  renderSaleSum();
+}
+function renderSaleRes() {
+  const q = ($('#nFind').value || '').trim().toLowerCase();
+  const inSale = new Set(sale.items.map((i) => i.id));
+  const list = products.filter((p) => !inSale.has(p.id) && (q ? (p.name + ' ' + p.brand + ' ' + (p.sku || '')).toLowerCase().includes(q) : p.active && p.stock !== 0)).slice(0, q ? 8 : 5);
+  $('#nRes').innerHTML = list.length ? list.map((p) => `<button type="button" data-nadd="${p.id}" ${p.stock === 0 ? 'disabled' : ''}>
+      <span class="th">${thumbHtml(p)}</span><span style="min-width:0"><b>${esc(p.name)}</b><small>${esc([p.brand, p.sku].filter(Boolean).join(' · ') || shapeOf(p.shape)[0])}</small></span>
+      <span class="p">${money(p.price)}<small class="muted">${p.stock === null || p.stock === undefined ? '' : p.stock ? p.stock + ' left' : 'Sold out'}</small></span></button>`).join('')
+    : `<p class="hint" style="margin:4px 0 0">${q ? 'No bag matches “' + esc(q) + '”.' : products.length ? '' : 'Add bags first on the Bags page.'}</p>`;
+}
+function renderSale() {
+  $('#nItems').innerHTML = sale.items.length ? sale.items.map((i) => {
+    const p = products.find((x) => x.id === i.id) || { name: 'Bag', shape: 'tote' };
+    return `<div class="nline"><span class="th">${thumbHtml(p)}</span>
+      <div style="min-width:0"><b>${esc(p.name)}</b><small>${p.price !== i.price ? 'Shop price ' + money(p.price) : esc(p.brand || shapeOf(p.shape)[0])}</small></div>
+      <button class="btn del sm icon" type="button" data-nrm="${i.id}" aria-label="Remove ${esc(p.name)}">${icon(I.trash, 'width:16px;height:16px')}</button>
+      <div class="ctl"><span class="qs"><button type="button" data-nq="${i.id}" data-d="-1" aria-label="One less" ${i.qty > 1 ? '' : 'disabled'}>−</button><b>${i.qty}</b><button type="button" data-nq="${i.id}" data-d="1" aria-label="One more" ${i.qty < saleMax(p) ? '' : 'disabled'}>+</button></span>
+        <span>×</span><input class="inp" type="number" min="0" step="1" inputmode="numeric" value="${i.price}" data-nprice="${i.id}" aria-label="Price for ${esc(p.name)}">
+        <span class="lt" data-nlt="${i.id}">${money(i.qty * i.price)}</span></div></div>`;
+  }).join('') : '<div class="nempty">Tap a bag above to add it to this sale.</div>';
+  renderSaleRes(); renderSaleSum();
+}
+function addSaleItem(id) {
+  const p = products.find((x) => x.id === id); if (!p || p.stock === 0) return;
+  sale.items.push({ id, qty: 1, price: p.price });
+  $('#nFind').value = '';
+  renderSale();
+}
+function saleQty(id, d) {
+  const i = sale.items.find((x) => x.id === id), p = products.find((x) => x.id === id); if (!i || !p) return;
+  i.qty = Math.max(1, Math.min(saleMax(p), i.qty + d));
+  renderSale();
+}
+function renderSaleSum() {
+  if (!sale || !$('#nSum')) return;
+  if (!sale.delTouched) $('#nDel').value = saleFee();
+  const sub = saleSub(), disc = Number($('#nDisc').value) || 0, del = sale.area === 'shop' ? 0 : Number($('#nDel').value) || 0;
+  $('#nSum').innerHTML = `<div><span>Subtotal (${sale.items.reduce((n, i) => n + i.qty, 0)} items)</span><span>${money(sub)}</span></div>
+    ${disc ? `<div class="disc"><span>Discount</span><span>−${money(disc)}</span></div>` : ''}
+    ${sale.area === 'shop' ? '' : `<div><span>Delivery</span><span>${del ? money(del) : 'Free'}</span></div>`}
+    <div class="t"><span>Total</span><span>${money(sub - disc + del)}</span></div>`;
+}
+function fillKnown() {
+  const d = digits($('#nPhone').value);
+  const c = d.length >= 10 ? customerList().find((x) => digits(x.phone).slice(-10) === d.slice(-10)) : null;
+  $('#nKnown').textContent = c ? `Returning customer · ${c.n} order${c.n > 1 ? 's' : ''} before` : '';
+  if (c) { if (!$('#nName').value) $('#nName').value = c.name; if (!$('#nAddr').value) $('#nAddr').value = c.address || ''; }
+}
+async function saveSale() {
+  const m = $('#nMsg'); m.textContent = '';
+  const ship = sale.area !== 'shop';
+  const v = (s) => $(s).value.trim();
+  const fail = (msg, sel) => { m.textContent = msg; if (sel) $(sel).focus(); };
+  if (!sale.items.length) return fail('Add at least one bag.', '#nFind');
+  if (sale.items.some((i) => !Number.isInteger(i.price) || i.price < 0)) return fail('Every price must be a whole number.');
+  if (ship && !v('#nName')) return fail('Enter the customer name.', '#nName');
+  if (ship && !v('#nPhone')) return fail('Enter a phone number for delivery.', '#nPhone');
+  if (ship && !v('#nAddr')) return fail('Enter the delivery address.', '#nAddr');
+  const disc = $('#nDisc').value === '' ? 0 : Number($('#nDisc').value);
+  if (!Number.isInteger(disc) || disc < 0) return fail('Discount must be a whole number.', '#nDisc');
+  if (disc > saleSub()) return fail('Discount is bigger than the bags total.', '#nDisc');
+  const btn = $('#nSave'); btn.disabled = true;
+  try {
+    const o = await api('/orders', { method: 'POST', body: JSON.stringify({
+      area: sale.area, name: v('#nName'), phone: v('#nPhone'), address: v('#nAddr'), payment: $('#nPay').value, status: $('#nStatus').value,
+      discount: disc, delivery: ship ? $('#nDel').value : 0, note: v('#nNote'), items: sale.items.map((i) => ({ id: i.id, qty: i.qty, price: i.price })) }) });
+    orders.unshift(o);
+    lastNew = orders.filter((x) => x.status === 'new').length;
+    renderOrders(); renderMenu(); renderCustomers(); renderDash(); loadStats(); loadProducts(); moves = null; saveCache();
+    sale = null; closeAll();
+    openOrder(o.id); openInvoice(o.id);
+    toast('Sale #' + o.id + ' saved');
+  } catch (err) { m.textContent = err.message; btn.disabled = false; }
+}
+document.addEventListener('input', (e) => {
+  const t = e.target;
+  if (!sale) return;
+  if (t.id === 'nFind') renderSaleRes();
+  else if (t.id === 'nPhone') fillKnown();
+  else if (t.id === 'nDisc') renderSaleSum();
+  else if (t.id === 'nDel') { sale.delTouched = true; renderSaleSum(); }
+  else if (t.dataset.nprice) {
+    const i = sale.items.find((x) => x.id === Number(t.dataset.nprice)); if (!i) return;
+    i.price = t.value === '' ? NaN : Number(t.value);
+    const lt = $(`[data-nlt="${i.id}"]`); if (lt) lt.textContent = Number.isFinite(i.price) ? money(i.qty * i.price) : '—';
+    renderSaleSum();
+  }
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && e.target.id === 'nFind') { e.preventDefault(); const b = $('#nRes button:not([disabled])'); if (b) addSaleItem(Number(b.dataset.nadd)); }
 });
 
 show(!!token);
