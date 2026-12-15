@@ -37,7 +37,7 @@ const DEFAULT_SETTINGS = {
   insideLabel: 'Inside Chattogram',
   outsideLabel: 'Outside Chattogram',
   freeOver: 2500,
-  whatsapp: '8801642779056',
+  whatsapp: '8801601299900',
   announcement: 'Cash on delivery all over Bangladesh',
   lowStock: 3,
 };
@@ -106,6 +106,8 @@ async function initDb() {
     CREATE INDEX IF NOT EXISTS stock_moves_product_idx ON stock_moves (product_id);
     UPDATE products SET tags = array_replace(tags, 'editors', 'bestseller') WHERE 'editors' = ANY(tags);
     CREATE INDEX IF NOT EXISTS orders_created_idx ON orders (created_at DESC);
+    UPDATE settings SET value = jsonb_set(value, '{whatsapp}', '"8801601299900"')
+      WHERE key = 'shop' AND value->>'whatsapp' = '8801642779056';
   `);
 }
 
