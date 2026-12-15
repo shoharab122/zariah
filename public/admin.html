@@ -379,6 +379,29 @@ button.stat:hover{transform:translateY(-2px)}
 .filterpill span{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center}
 .filterpill svg{width:13px;height:13px}
 
+/* new sale */
+.nres{display:grid;gap:6px;margin-top:10px}
+.nres button{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;padding:6px 10px 6px 6px;border-radius:12px;border:1.5px solid var(--line);background:#fff;width:100%}
+.nres button:hover{background:var(--soft);border-color:#DCC3A2}
+.nres button:disabled{opacity:.5;cursor:not-allowed}
+.nres .p{font-weight:700;font-size:13.5px;text-align:right}
+.nres .p small{display:block;font-weight:600}
+.nres .th,.nline .th{width:44px;height:44px;border-radius:10px;overflow:hidden;background:#fff;border:1px solid var(--line);display:grid;place-items:center}
+.nres .th img,.nline .th img{width:100%;height:100%;object-fit:contain}
+.nres .th .fb,.nline .th .fb{width:100%;height:100%;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 12%,#fff)}
+.nres .th .fb svg,.nline .th .fb svg{width:55%;height:55%;stroke:var(--c)}
+.nres b,.nline b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nres small,.nline small{color:var(--muted);font-size:12px}
+.nlines{margin-top:12px}
+.nline{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:8px 10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.nline .ctl{grid-column:1/-1;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.nline .ctl .inp{width:112px;height:36px;border-radius:10px}
+.nline .ctl span{color:var(--muted);font-size:13px}
+.nline .lt{margin-left:auto;font-weight:800}
+.nempty{margin:12px 0 0;padding:14px;border:1.5px dashed var(--line);border-radius:12px;text-align:center;color:var(--muted);font-size:13px}
+#nArea button{height:auto;min-height:40px;padding:6px 4px;line-height:1.2}
+.tots .disc span:last-child{color:#C2410C}
+
 /* invoice */
 .modal{position:fixed;inset:0;z-index:70;overflow-y:auto;padding:20px 12px 40px;opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
 .modal.on{opacity:1;visibility:visible;transition:opacity .2s}
@@ -463,6 +486,7 @@ button.stat:hover{transform:translateY(-2px)}
       <picture><source srcset="/logo-96.webp" type="image/webp"><img class="mlogo" src="/logo.jpg" alt="" width="40" height="40"></picture>
       <div class="grow"><div class="hi" id="hi"></div><h1 id="title">Dashboard</h1></div>
       <div class="acts">
+        <button class="btn sm" type="button" data-newsale><svg class="i" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M12 5v14M5 12h14"/></svg>New sale</button>
         <button class="btn ln icon" type="button" id="refresh" aria-label="Refresh"><svg class="i" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7L20 8.6M20 4v4.6h-4.6"/></svg></button>
         <a class="btn ln icon hide-m" href="/" target="_blank" rel="noopener" aria-label="View shop"><svg class="i" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></a>
         <button class="av" type="button" data-logout title="Log out" aria-label="Log out">Z</button>
@@ -476,6 +500,7 @@ button.stat:hover{transform:translateY(-2px)}
         <label class="search"><span class="sr">Search orders</span><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
           <input class="inp" id="oSearch" type="search" placeholder="Order #, name, phone, address or bag"></label>
         <select class="inp" id="oRange" aria-label="Date range"><option value="all">All time</option><option value="1">Today</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select>
+        <button class="btn" type="button" data-newsale><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New sale</button>
         <button class="btn gh" type="button" id="csv"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>CSV</button>
       </div>
       <div class="chips" id="oChips"></div>
@@ -595,6 +620,9 @@ button.stat:hover{transform:translateY(-2px)}
   </form>
   <div class="df"><button class="btn ln" type="button" data-close>Cancel</button><button class="btn" type="submit" form="pForm" id="save">Save bag</button></div>
 </aside>
+
+<!-- new sale drawer -->
+<aside class="drawer" id="nDrawer" role="dialog" aria-modal="true" aria-labelledby="ndT"></aside>
 
 <!-- stock change drawer -->
 <aside class="drawer" id="sDrawer" role="dialog" aria-modal="true" aria-labelledby="sdT" style="width:min(460px,100%)"></aside>
