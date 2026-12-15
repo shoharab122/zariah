@@ -362,7 +362,7 @@ function openInvoice(id) {
   $('#inv').innerHTML = `<div class="band"></div><div class="ib">
     <div class="inv-h"><div class="inv-b"><img src="${logo}" alt=""><div><b>ZARIAH</b><small>STUDIO</small></div></div>
       <div class="inv-t"><h2>INVOICE</h2><div><strong>${invNo(o.id)}</strong></div><div>${fmtDay(o.createdAt)}</div><span class="stamp ${o.status}">${o.status === 'delivered' ? 'Paid' : LABEL[o.status]}</span></div></div>
-    <div class="inv-p"><div><h4>From</h4><p><b>Zariah Studio</b><br>9R5Q+7F, Chattogram, Bangladesh<br>+880 1642-779056<br>studioo.zariah@gmail.com</p></div>
+    <div class="inv-p"><div><h4>From</h4><p><b>Zariah Studio</b><br>9R5Q+7F, Chattogram, Bangladesh<br>+880 1601-299900<br>studioo.zariah@gmail.com</p></div>
       <div><h4>Bill to</h4><p><b>${esc(o.name)}</b><br>${esc(o.phone)}<br>${esc(o.address)}${o.area ? '<br>' + esc(areaLabel(o.area)) : ''}</p></div></div>
     <table><thead><tr><th class="hide-s">#</th><th>Item</th><th class="r">Qty</th><th class="r hide-s">Price</th><th class="r">Amount</th></tr></thead><tbody>
       ${o.items.map((i, n) => `<tr><td class="hide-s">${n + 1}</td><td><b>${esc(i.name)}</b>${i.brand ? `<br><small>${esc(i.brand)}</small>` : ''}</td><td class="r">${i.qty}</td><td class="r hide-s">${money(i.price)}</td><td class="r"><b>${money(i.qty * i.price)}</b></td></tr>`).join('')}
