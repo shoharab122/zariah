@@ -84,6 +84,9 @@ async function initDb() {
     ALTER TABLE orders ADD COLUMN IF NOT EXISTS area TEXT NOT NULL DEFAULT '';
     ALTER TABLE orders ADD COLUMN IF NOT EXISTS delivery INTEGER NOT NULL DEFAULT 0;
     ALTER TABLE orders ADD COLUMN IF NOT EXISTS subtotal INTEGER;
+    ALTER TABLE orders ADD COLUMN IF NOT EXISTS discount INTEGER NOT NULL DEFAULT 0;
+    ALTER TABLE orders ADD COLUMN IF NOT EXISTS payment TEXT NOT NULL DEFAULT 'cod';
+    ALTER TABLE orders ADD COLUMN IF NOT EXISTS source TEXT NOT NULL DEFAULT 'web';
     ALTER TABLE products ADD COLUMN IF NOT EXISTS brand TEXT NOT NULL DEFAULT '';
     ALTER TABLE products ADD COLUMN IF NOT EXISTS old_price INTEGER;
     ALTER TABLE products ADD COLUMN IF NOT EXISTS stock INTEGER;
@@ -125,6 +128,7 @@ const toApi = (r) => ({
 const orderToApi = (r) => ({
   id: r.id, name: r.customer_name, phone: r.phone, address: r.address, area: r.area,
   items: r.items, subtotal: r.subtotal ?? r.total - (r.delivery || 0), delivery: r.delivery || 0, total: r.total,
+  discount: r.discount || 0, payment: r.payment || 'cod', source: r.source || 'web',
   status: r.status, note: r.note || '', customerNote: r.customer_note || '', createdAt: r.created_at,
 });
 
@@ -376,6 +380,64 @@ router.delete('/admin/products/:id', auth, wrap(async (req, res) => {
 router.get('/admin/orders', auth, wrap(async (req, res) => {
   const { rows } = await pool.query('SELECT * FROM orders ORDER BY created_at DESC LIMIT 2000');
   res.json(rows.map(orderToApi));
+}));
+
+/* a sale made in the shop, on WhatsApp or Facebook: saved like an order so it gets an invoice and takes stock */
+const PAYMENTS = ['cod', 'cash', 'bkash', 'nagad', 'bank', 'card'];
+router.post('/admin/orders', auth, wrap(async (req, res) => {
+  const b = req.body || {};
+  const area = ['inside', 'outside', 'shop'].includes(b.area) ? b.area : 'shop';
+  const name = str(b.name, 80) || (area === 'shop' ? 'Walk-in customer' : '');
+  const phone = str(b.phone, 20), address = str(b.address, 250);
+  const payment = PAYMENTS.includes(b.payment) ? b.payment : area === 'shop' ? 'cash' : 'cod';
+  const status = ['new', 'confirmed', 'shipped', 'delivered'].includes(b.status) ? b.status : area === 'shop' ? 'delivered' : 'confirmed';
+  const delivery = area === 'shop' ? 0 : int(b.delivery) ?? 0;
+  const discount = int(b.discount) ?? 0;
+  const items = Array.isArray(b.items) ? b.items.slice(0, 30) : [];
+  const bad = (msg) => res.status(400).json({ error: msg });
+  if (!name) return bad('Enter the customer name');
+  if (phone && !/^[+\d][\d\s-]{6,18}$/.test(phone)) return bad('The phone number looks wrong');
+  if (area !== 'shop' && (!phone || !address)) return bad('Phone and address are needed for delivery');
+  if (!Number.isInteger(delivery) || delivery < 0 || delivery > 100000) return bad('Delivery charge must be a whole number');
+  if (!Number.isInteger(discount) || discount < 0) return bad('Discount must be a whole number');
+  if (!items.length) return bad('Add at least one bag');
+  const want = new Map();
+  for (const i of items) {
+    const id = Number(i.id), q = Number(i.qty), price = int(i.price);
+    if (!Number.isInteger(id) || !Number.isInteger(q) || q < 1 || q > 1000) return bad('Check the quantities');
+    if (price !== null && (!Number.isInteger(price) || price < 0 || price > 10000000)) return bad('Prices must be whole numbers');
+    const w = want.get(id) || { qty: 0, price: null };
+    w.qty += q; if (price !== null) w.price = price;
+    want.set(id, w);
+  }
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    const { rows } = await client.query('SELECT id,name,brand,price,cost,img,stock FROM products WHERE id = ANY($1) FOR UPDATE', [[...want.keys()]]);
+    if (rows.length !== want.size) { await client.query('ROLLBACK'); return bad('A bag in this sale was deleted. Refresh and try again.'); }
+    const short = rows.find((r) => r.stock !== null && r.stock < want.get(r.id).qty);
+    if (short) { await client.query('ROLLBACK'); return bad(short.stock ? `Only ${short.stock} left of ${short.name}` : `${short.name} is sold out`); }
+    const lines = rows.map((r) => {
+      const w = want.get(r.id);
+      return { id: r.id, name: r.name, brand: r.brand, img: r.img, price: w.price ?? r.price, cost: r.cost, qty: w.qty };
+    });
+    const subtotal = lines.reduce((s, l) => s + l.price * l.qty, 0);
+    if (discount > subtotal) { await client.query('ROLLBACK'); return bad('Discount is bigger than the bags total'); }
+    const ins = await client.query(
+      `INSERT INTO orders(customer_name,phone,address,items,subtotal,delivery,discount,total,area,status,payment,source,note)
+       VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,'admin',$12) RETURNING *`,
+      [name, phone, address, JSON.stringify(lines), subtotal, delivery, discount, subtotal - discount + delivery, area, status, payment, str(b.note, 500)]);
+    const oid = ins.rows[0].id;
+    for (const l of lines) {
+      const u = await client.query('UPDATE products SET stock = stock - $1 WHERE id=$2 AND stock IS NOT NULL RETURNING stock', [l.qty, l.id]);
+      if (u.rows.length) await logMove(client, l.id, l.name, -l.qty, u.rows[0].stock, 'sale', 'Sale #' + oid, oid);
+    }
+    await client.query('COMMIT');
+    res.status(201).json(orderToApi(ins.rows[0]));
+  } catch (e) {
+    await client.query('ROLLBACK').catch(() => {});
+    throw e;
+  } finally { client.release(); }
 }));
 
 /* change status and/or note. Cancelling puts tracked stock back; un-cancelling takes it again. */
